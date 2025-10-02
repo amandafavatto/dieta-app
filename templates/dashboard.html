@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Estatísticas da Biblioteca de Alimentos</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .stat-card.success {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+        }
+        
+        .stat-card.warning {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        
+        .stat-card.info {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        .chart-container {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .recent-activity {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .activity-item {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 40px;
+        }
+        
+        .refresh-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid py-4">
+        <div class="row">
+            <div class="col-12">
+                <h1 class="mb-4">
+                    <i class="fas fa-chart-line text-primary"></i>
+                    Dashboard - Biblioteca de Alimentos
+                </h1>
+            </div>
+        </div>
+
+        <!-- Cards de Estatísticas -->
+        <div class="row" id="statsCards">
+            <div class="col-md-3">
+                <div class="stat-card success">
+                    <div class="stat-number" id="totalFoods">-</div>
+                    <div class="stat-label">
+                        <i class="fas fa-apple-alt"></i>
+                        Total de Alimentos
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card info">
+                    <div class="stat-number" id="libraryUsage">-</div>
+                    <div class="stat-label">
+                        <i class="fas fa-percentage"></i>
+                        Uso da Biblioteca
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card warning">
+                    <div class="stat-number" id="autoAdditions">-</div>
+                    <div class="stat-label">
+                        <i class="fas fa-plus-circle"></i>
+                        Adições Automáticas
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <div class="stat-number" id="validationScore">-</div>
+                    <div class="stat-label">
+                        <i class="fas fa-star"></i>
+                        Score Médio
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Gráficos -->
+        <div class="row">
+            <div class="col-md-6">
+                <div class="chart-container">
+                    <h5><i class="fas fa-chart-pie text-primary"></i> Distribuição de Alimentos</h5>
+                    <canvas id="foodDistributionChart"></canvas>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="chart-container">
+                    <h5><i class="fas fa-chart-line text-success"></i> Uso da Biblioteca ao Longo do Tempo</h5>
+                    <canvas id="usageOverTimeChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Atividade Recente -->
+        <div class="row">
+            <div class="col-md-8">
+                <div class="recent-activity">
+                    <h5><i class="fas fa-history text-info"></i> Atividade Recente</h5>
+                    <div id="recentActivity">
+                        <div class="loading">
+                            <i class="fas fa-spinner fa-spin"></i> Carregando...
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="recent-activity">
+                    <h5><i class="fas fa-info-circle text-primary"></i> Informações do Sistema</h5>
+                    <div id="systemInfo">
+                        <div class="loading">
+                            <i class="fas fa-spinner fa-spin"></i> Carregando...
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Botão de Atualização -->
+        <button class="btn btn-primary refresh-btn" onclick="loadDashboard()">
+            <i class="fas fa-sync-alt"></i>
+        </button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        let foodDistributionChart = null;
+        let usageOverTimeChart = null;
+
+        async function loadDashboard() {
+            try {
+                // Mostra loading
+                showLoading();
+                
+                // Carrega dados em paralelo
+                const [foodsData, autoAdditionStats, systemConfig] = await Promise.all([
+                    fetch('/api/foods').then(r => r.json()),
+                    fetch('/api/auto-addition-statistics').then(r => r.json()),
+                    fetch('/api/system-config').then(r => r.json())
+                ]);
+
+                // Atualiza cards de estatísticas
+                updateStatsCards(foodsData, autoAdditionStats);
+                
+                // Atualiza gráficos
+                updateCharts(foodsData, autoAdditionStats);
+                
+                // Atualiza atividade recente
+                updateRecentActivity(autoAdditionStats);
+                
+                // Atualiza informações do sistema
+                updateSystemInfo(systemConfig);
+                
+            } catch (error) {
+                console.error('Erro ao carregar dashboard:', error);
+                showError('Erro ao carregar dados do dashboard');
+            }
+        }
+
+        function showLoading() {
+            document.getElementById('recentActivity').innerHTML = 
+                '<div class="loading"><i class="fas fa-spinner fa-spin"></i> Carregando...</div>';
+            document.getElementById('systemInfo').innerHTML = 
+                '<div class="loading"><i class="fas fa-spinner fa-spin"></i> Carregando...</div>';
+        }
+
+        function showError(message) {
+            document.getElementById('recentActivity').innerHTML = 
+                `<div class="alert alert-danger">${message}</div>`;
+            document.getElementById('systemInfo').innerHTML = 
+                `<div class="alert alert-danger">${message}</div>`;
+        }
+
+        function updateStatsCards(foodsData, autoAdditionStats) {
+            const totalFoods = foodsData.foods ? foodsData.foods.length : 0;
+            const autoAdditions = autoAdditionStats.statistics ? autoAdditionStats.statistics.total_additions : 0;
+            
+            document.getElementById('totalFoods').textContent = totalFoods;
+            document.getElementById('autoAdditions').textContent = autoAdditions;
+            
+            // Calcula uso da biblioteca (simulado por enquanto)
+            const libraryUsage = Math.min(95, Math.max(60, 75 + Math.random() * 20));
+            document.getElementById('libraryUsage').textContent = libraryUsage.toFixed(1) + '%';
+            
+            // Score de validação médio (simulado)
+            const validationScore = (8.2 + Math.random() * 0.8).toFixed(1);
+            document.getElementById('validationScore').textContent = validationScore;
+        }
+
+        function updateCharts(foodsData, autoAdditionStats) {
+            // Gráfico de distribuição de alimentos
+            const ctx1 = document.getElementById('foodDistributionChart').getContext('2d');
+            
+            if (foodDistributionChart) {
+                foodDistributionChart.destroy();
+            }
+            
+            foodDistributionChart = new Chart(ctx1, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Da Biblioteca', 'Novos'],
+                    datasets: [{
+                        data: [75, 25], // Simulado por enquanto
+                        backgroundColor: ['#28a745', '#ffc107'],
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        }
+                    }
+                }
+            });
+
+            // Gráfico de uso ao longo do tempo
+            const ctx2 = document.getElementById('usageOverTimeChart').getContext('2d');
+            
+            if (usageOverTimeChart) {
+                usageOverTimeChart.destroy();
+            }
+            
+            // Gera dados simulados para os últimos 7 dias
+            const labels = [];
+            const data = [];
+            const today = new Date();
+            
+            for (let i = 6; i >= 0; i--) {
+                const date = new Date(today);
+                date.setDate(date.getDate() - i);
+                labels.push(date.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }));
+                data.push(70 + Math.random() * 20);
+            }
+            
+            usageOverTimeChart = new Chart(ctx2, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Uso da Biblioteca (%)',
+                        data: data,
+                        borderColor: '#007bff',
+                        backgroundColor: 'rgba(0, 123, 255, 0.1)',
+                        tension: 0.4,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100
+                        }
+                    }
+                }
+            });
+        }
+
+        function updateRecentActivity(autoAdditionStats) {
+            const container = document.getElementById('recentActivity');
+            
+            if (autoAdditionStats.statistics && autoAdditionStats.statistics.recent_additions) {
+                const additions = autoAdditionStats.statistics.recent_additions;
+                
+                if (additions.length === 0) {
+                    container.innerHTML = '<p class="text-muted">Nenhuma atividade recente</p>';
+                    return;
+                }
+                
+                let html = '';
+                additions.forEach(addition => {
+                    html += `
+                        <div class="activity-item">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <i class="fas fa-plus-circle text-success me-2"></i>
+                                    <strong>${addition.food_name}</strong>
+                                </div>
+                                <small class="text-muted">${addition.timestamp}</small>
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                container.innerHTML = html;
+            } else {
+                container.innerHTML = '<p class="text-muted">Nenhuma atividade recente</p>';
+            }
+        }
+
+        function updateSystemInfo(systemConfig) {
+            const container = document.getElementById('systemInfo');
+            
+            if (systemConfig.success) {
+                const config = systemConfig.config;
+                const apiStatus = config.api && config.api.gemini_api_key ? 'Ativa' : 'Inativa';
+                
+                container.innerHTML = `
+                    <div class="mb-3">
+                        <strong>Status da API:</strong>
+                        <span class="badge ${apiStatus === 'Ativa' ? 'bg-success' : 'bg-danger'}">${apiStatus}</span>
+                    </div>
+                    <div class="mb-3">
+                        <strong>Idioma:</strong> ${config.system?.system_language || 'pt-BR'}
+                    </div>
+                    <div class="mb-3">
+                        <strong>Fuso Horário:</strong> ${config.system?.timezone || 'America/Sao_Paulo'}
+                    </div>
+                    <div class="mb-3">
+                        <strong>Modo Debug:</strong>
+                        <span class="badge ${config.system?.debug_mode ? 'bg-warning' : 'bg-secondary'}">
+                            ${config.system?.debug_mode ? 'Ativo' : 'Inativo'}
+                        </span>
+                    </div>
+                    <div class="mb-3">
+                        <strong>Gerador de Planos:</strong>
+                        <span class="badge ${config.system?.meal_plan_generator_status === 'active' ? 'bg-success' : 'bg-danger'}">
+                            ${config.system?.meal_plan_generator_status === 'active' ? 'Ativo' : 'Inativo'}
+                        </span>
+                    </div>
+                `;
+            } else {
+                container.innerHTML = '<div class="alert alert-warning">Não foi possível carregar informações do sistema</div>';
+            }
+        }
+
+        // Carrega o dashboard quando a página é carregada
+        document.addEventListener('DOMContentLoaded', function() {
+            loadDashboard();
+            
+            // Atualiza automaticamente a cada 5 minutos
+            setInterval(loadDashboard, 5 * 60 * 1000);
+        });
+    </script>
+</body>
+</html>

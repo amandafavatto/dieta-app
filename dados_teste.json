@@ -1,0 +1,259 @@
+{
+  "usuarios_teste": [
+    {
+      "nome": "João Silva - Cenário 1",
+      "email": "joao.cenario1@teste.com",
+      "sexo": "masculino",
+      "idade": 30,
+      "altura": 180,
+      "peso": 80,
+      "nivel_atividade": "moderado",
+      "objetivo": "cutting",
+      "num_refeicoes": 6,
+      "horario_acordar": "06:00",
+      "horario_treino": "07:30",
+      "cenario": "1 - Treino Cedo",
+      "descricao": "Acorda cedo e treina logo em seguida"
+    },
+    {
+      "nome": "Maria Santos - Cenário 2",
+      "email": "maria.cenario2@teste.com",
+      "sexo": "feminino",
+      "idade": 25,
+      "altura": 165,
+      "peso": 60,
+      "nivel_atividade": "intenso",
+      "objetivo": "bulking",
+      "nivel_esforco": "alto",
+      "num_refeicoes": 6,
+      "horario_acordar": "07:00",
+      "horario_treino": "14:00",
+      "cenario": "2 - Treino Tarde",
+      "descricao": "Treina no período da tarde"
+    },
+    {
+      "nome": "Pedro Costa - Cenário 3",
+      "email": "pedro.cenario3@teste.com",
+      "sexo": "masculino",
+      "idade": 35,
+      "altura": 175,
+      "peso": 75,
+      "nivel_atividade": "leve",
+      "objetivo": "manutencao",
+      "num_refeicoes": 6,
+      "horario_acordar": "07:00",
+      "horario_treino": "19:00",
+      "cenario": "3 - Treino Noite",
+      "descricao": "Treina à noite - SEM CEIA"
+    },
+    {
+      "nome": "Ana Lima - Cenário Especial",
+      "email": "ana.especial@teste.com",
+      "sexo": "feminino",
+      "idade": 28,
+      "altura": 160,
+      "peso": 55,
+      "nivel_atividade": "leve",
+      "objetivo": "cutting",
+      "num_refeicoes": 6,
+      "horario_acordar": "09:00",
+      "horario_treino": "14:00",
+      "cenario": "Especial - Acorda após 08:00",
+      "descricao": "Acorda após 08:00 - SEM lanche da manhã"
+    },
+    {
+      "nome": "Carlos Oliveira - Teste Limite 1",
+      "email": "carlos.limite1@teste.com",
+      "sexo": "masculino",
+      "idade": 32,
+      "altura": 185,
+      "peso": 85,
+      "nivel_atividade": "moderado",
+      "objetivo": "bulking",
+      "nivel_esforco": "medio",
+      "num_refeicoes": 5,
+      "horario_acordar": "07:00",
+      "horario_treino": "12:00",
+      "cenario": "Limite - Treino exatamente às 12:00",
+      "descricao": "Teste de caso limite - deve ser Cenário 2"
+    },
+    {
+      "nome": "Fernanda Rocha - Teste Limite 2",
+      "email": "fernanda.limite2@teste.com",
+      "sexo": "feminino",
+      "idade": 27,
+      "altura": 170,
+      "peso": 65,
+      "nivel_atividade": "intenso",
+      "objetivo": "cutting",
+      "num_refeicoes": 5,
+      "horario_acordar": "07:00",
+      "horario_treino": "18:00",
+      "cenario": "Limite - Treino exatamente às 18:00",
+      "descricao": "Teste de caso limite - deve ser Cenário 3"
+    },
+    {
+      "nome": "Roberto Alves - Teste Limite 3",
+      "email": "roberto.limite3@teste.com",
+      "sexo": "masculino",
+      "idade": 40,
+      "altura": 175,
+      "peso": 80,
+      "nivel_atividade": "leve",
+      "objetivo": "manutencao",
+      "num_refeicoes": 4,
+      "horario_acordar": "08:00",
+      "horario_treino": "14:00",
+      "cenario": "Limite - Acordar exatamente às 08:00",
+      "descricao": "Teste de caso limite - deve ser Cenário 2 (não especial)"
+    },
+    {
+      "nome": "Juliana Mendes - Teste Limite 4",
+      "email": "juliana.limite4@teste.com",
+      "sexo": "feminino",
+      "idade": 29,
+      "altura": 165,
+      "peso": 58,
+      "nivel_atividade": "moderado",
+      "objetivo": "bulking",
+      "nivel_esforco": "alto",
+      "num_refeicoes": 5,
+      "horario_acordar": "08:01",
+      "horario_treino": "14:00",
+      "cenario": "Limite - Acordar às 08:01",
+      "descricao": "Teste de caso limite - deve ser Cenário Especial"
+    }
+  ],
+  "cenarios_esperados": {
+    "cenario_1": {
+      "nome": "Treino Cedo (até 2h depois de acordar)",
+      "caracteristicas": [
+        "Primeira refeição é pré-treino",
+        "Segunda refeição é pós-treino",
+        "Pós-treino tem alta proteína, baixo carboidrato",
+        "Tem ceia"
+      ],
+      "exemplo": {
+        "acordar": "06:00",
+        "treinar": "07:30",
+        "refeicoes_esperadas": [
+          "06:00 - Pré-treino",
+          "08:00 - Pós-treino",
+          "12:30 - Almoço",
+          "15:30 - Lanche da tarde",
+          "19:00 - Jantar",
+          "21:00 - Ceia"
+        ]
+      }
+    },
+    "cenario_2": {
+      "nome": "Treino Tarde (entre 12h e 18h)",
+      "caracteristicas": [
+        "Primeira refeição é café da manhã",
+        "Pré-treino 1h antes do treino",
+        "Jantar é pós-treino",
+        "Tem ceia"
+      ],
+      "exemplo": {
+        "acordar": "07:00",
+        "treinar": "14:00",
+        "refeicoes_esperadas": [
+          "07:00 - Café da manhã",
+          "10:00 - Lanche da manhã",
+          "12:30 - Almoço",
+          "13:00 - Pré-treino",
+          "14:30 - Jantar (Pós treino)",
+          "21:00 - Ceia"
+        ]
+      }
+    },
+    "cenario_3": {
+      "nome": "Treino à Noite (após 18h)",
+      "caracteristicas": [
+        "Primeira refeição é café da manhã",
+        "Pré-treino 1h antes do treino",
+        "Jantar é pós-treino",
+        "SEM CEIA"
+      ],
+      "exemplo": {
+        "acordar": "07:00",
+        "treinar": "19:00",
+        "refeicoes_esperadas": [
+          "07:00 - Café da manhã",
+          "10:00 - Lanche da manhã",
+          "12:30 - Almoço",
+          "15:30 - Lanche da tarde",
+          "18:00 - Pré-treino",
+          "19:30 - Jantar (Pós treino)"
+        ]
+      }
+    },
+    "cenario_especial": {
+      "nome": "Acorda após 08:00 sem treino matinal",
+      "caracteristicas": [
+        "Primeira refeição é café da manhã",
+        "Segunda refeição é almoço",
+        "SEM lanche da manhã",
+        "Tem ceia"
+      ],
+      "exemplo": {
+        "acordar": "09:00",
+        "treinar": "14:00",
+        "refeicoes_esperadas": [
+          "09:00 - Café da manhã",
+          "12:30 - Almoço",
+          "15:30 - Lanche da tarde",
+          "13:00 - Pré-treino",
+          "14:30 - Jantar (Pós treino)",
+          "21:00 - Ceia"
+        ]
+      }
+    }
+  },
+  "validacoes_macros": {
+    "pre_workout": {
+      "protein_factor": 0.5,
+      "carbs_factor": 1.8,
+      "fat_factor": 0.3,
+      "calories_percent": 0.15,
+      "descricao": "Menos proteína, muito mais carboidrato, menos gordura"
+    },
+    "pos_workout": {
+      "protein_factor": 2.5,
+      "carbs_factor": 0.8,
+      "fat_factor": 0.6,
+      "calories_percent": 0.20,
+      "descricao": "Muito mais proteína, menos carboidrato, gordura moderada"
+    },
+    "ceia": {
+      "protein_factor": 1.5,
+      "carbs_factor": 0.5,
+      "fat_factor": 1.1,
+      "calories_percent": 0.15,
+      "descricao": "Proteína alta, carboidrato baixo, gordura moderada"
+    }
+  },
+  "instrucoes_teste": {
+    "preparacao": [
+      "1. Certifique-se que a aplicação está rodando (python app.py)",
+      "2. Acesse http://localhost:5000",
+      "3. Use os dados de teste fornecidos neste arquivo"
+    ],
+    "execucao": [
+      "1. Preencha o formulário com os dados do usuário de teste",
+      "2. Clique em 'Calcular'",
+      "3. Verifique se o cenário foi detectado corretamente",
+      "4. Valide os horários das refeições",
+      "5. Confirme os tipos de refeição (pré-treino, pós-treino, etc.)",
+      "6. Verifique a distribuição de macros"
+    ],
+    "validacoes_importantes": [
+      "Intervalos de 3-4h entre refeições regulares",
+      "Pré-treino sempre 1h antes do treino",
+      "Pós-treino sempre 30min após treino",
+      "Ceia máximo 2h antes de dormir",
+      "Cenário 3 SEM ceia",
+      "Cenário especial SEM lanche da manhã"
+    ]
+  }
+}

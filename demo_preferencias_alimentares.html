@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demonstração - Restrições e Preferências Alimentares</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5rem;
+        }
+        
+        .demo-section {
+            background: linear-gradient(135deg, #f8f9ff 0%, #e8f2ff 100%);
+            border: 2px solid #e1e8ff;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 20px 0;
+        }
+        
+        .demo-section h2 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        
+        .example-box {
+            background: white;
+            border: 2px solid #e1e8ff;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+        }
+        
+        .example-title {
+            font-weight: 600;
+            color: #4facfe;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .example-content {
+            color: #5a6c7d;
+            line-height: 1.6;
+            font-size: 1rem;
+        }
+        
+        .code-example {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            padding: 15px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            color: #495057;
+            overflow-x: auto;
+            margin: 10px 0;
+        }
+        
+        .highlight {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+        
+        .step {
+            background: #e8f5e8;
+            border-left: 4px solid #28a745;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .step-title {
+            font-weight: 600;
+            color: #155724;
+            margin-bottom: 8px;
+        }
+        
+        .step-content {
+            color: #155724;
+            line-height: 1.5;
+        }
+        
+        .warning {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        
+        .warning-title {
+            font-weight: 600;
+            color: #856404;
+            margin-bottom: 8px;
+        }
+        
+        .warning-content {
+            color: #856404;
+            line-height: 1.5;
+        }
+        
+        .success {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        
+        .success-title {
+            font-weight: 600;
+            color: #155724;
+            margin-bottom: 8px;
+        }
+        
+        .success-content {
+            color: #155724;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🍽️ Restrições e Preferências Alimentares</h1>
+        
+        <div class="demo-section">
+            <h2>📋 Como Funciona</h2>
+            <p>Os novos campos permitem que você personalize ainda mais sua dieta informando:</p>
+            
+            <div class="example-box">
+                <div class="example-title">🚫 Restrições Alimentares</div>
+                <div class="example-content">
+                    Informe alergias, intolerâncias ou condições médicas que afetam sua alimentação.
+                    <br><strong>Exemplos:</strong> Alergia a camarão, Intolerância à lactose, Diabetes tipo 2
+                </div>
+            </div>
+            
+            <div class="example-box">
+                <div class="example-title">❤️ Preferências Alimentares</div>
+                <div class="example-content">
+                    Alimentos que você gosta e prefere incluir na sua dieta.
+                    <br><strong>Exemplos:</strong> Pão francês com ovo no café da manhã, Arroz integral no almoço, Frango grelhado
+                </div>
+            </div>
+            
+            <div class="example-box">
+                <div class="example-title">❌ Alimentos para Evitar</div>
+                <div class="example-content">
+                    Alimentos que você não gosta ou deseja evitar na sua dieta.
+                    <br><strong>Exemplos:</strong> Batata frita, Refrigerante, Doces industrializados, Frituras em geral
+                </div>
+            </div>
+        </div>
+        
+        <div class="demo-section">
+            <h2>🔄 Como Usar</h2>
+            
+            <div class="step">
+                <div class="step-title">1. Preencha o formulário principal</div>
+                <div class="step-content">
+                    Complete todos os campos obrigatórios (nome, idade, peso, altura, etc.)
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-title">2. Adicione suas restrições e preferências</div>
+                <div class="step-content">
+                    Na seção <span class="highlight">"Restrições e Preferências Alimentares"</span>, 
+                    preencha os campos conforme necessário. Cada linha representa uma informação diferente.
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-title">3. Calcule seus macros</div>
+                <div class="step-content">
+                    Clique em <span class="highlight">"Calcular Meus Macros"</span> para obter sua dieta personalizada
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-title">4. Gere seu plano alimentar</div>
+                <div class="step-content">
+                    Após o cálculo, clique em <span class="highlight">"Gerar Plano Alimentar"</span> 
+                    para criar uma dieta que respeite suas restrições e inclua suas preferências
+                </div>
+            </div>
+        </div>
+        
+        <div class="demo-section">
+            <h2>💡 Exemplos Práticos</h2>
+            
+            <div class="example-box">
+                <div class="example-title">Exemplo 1: Usuário com Restrições</div>
+                <div class="example-content">
+                    <strong>Restrições:</strong><br>
+                    Alergia a camarão<br>
+                    Intolerância à lactose<br>
+                    <br>
+                    <strong>Preferências:</strong><br>
+                    Pão francês com ovo no café da manhã<br>
+                    Arroz integral no almoço<br>
+                    <br>
+                    <strong>Evitar:</strong><br>
+                    Batata frita<br>
+                    Refrigerante
+                </div>
+            </div>
+            
+            <div class="example-box">
+                <div class="example-title">Exemplo 2: Usuário Vegetariano</div>
+                <div class="example-content">
+                    <strong>Restrições:</strong><br>
+                    Vegetariano (não come carne)<br>
+                    <br>
+                    <strong>Preferências:</strong><br>
+                    Quinoa<br>
+                    Legumes grelhados<br>
+                    Frutas da estação<br>
+                    <br>
+                    <strong>Evitar:</strong><br>
+                    Carne vermelha<br>
+                    Frango<br>
+                    Peixe
+                </div>
+            </div>
+        </div>
+        
+        <div class="demo-section">
+            <h2>🔧 Implementação Técnica</h2>
+            
+            <div class="example-box">
+                <div class="example-title">Dados Enviados para a API</div>
+                <div class="code-example">
+{
+  "nome": "João Silva",
+  "objetivo": "cutting",
+  "macros": { "calories": 2000, "protein": 150, "carbs": 200, "fat": 80 },
+  "restricoes_alimentares": [
+    "Alergia a camarão",
+    "Intolerância à lactose"
+  ],
+  "preferencias": [
+    "Pão francês com ovo no café da manhã",
+    "Arroz integral no almoço"
+  ],
+  "alimentos_evitar": [
+    "Batata frita",
+    "Refrigerante"
+  ]
+}
+                </div>
+            </div>
+            
+            <div class="example-box">
+                <div class="example-title">Contexto Enviado para a IA</div>
+                <div class="code-example">
+RESTRIÇÕES E PREFERÊNCIAS:
+- Restrições alimentares: Alergia a camarão, Intolerância à lactose
+- Preferências: Pão francês com ovo no café da manhã, Arroz integral no almoço
+- Evitar: Batata frita, Refrigerante
+                </div>
+            </div>
+        </div>
+        
+        <div class="warning">
+            <div class="warning-title">⚠️ Importante</div>
+            <div class="warning-content">
+                • As restrições alimentares são <strong>obrigatórias</strong> - a IA não incluirá alimentos que você não pode comer<br>
+                • As preferências são <strong>sugestões</strong> - a IA tentará incluí-las quando possível<br>
+                • Os alimentos a evitar são <strong>respeitados</strong> - a IA não os incluirá na dieta<br>
+                • Todos os campos são <strong>opcionais</strong> - você pode deixar em branco se não se aplicar
+            </div>
+        </div>
+        
+        <div class="success">
+            <div class="success-title">✅ Benefícios</div>
+            <div class="success-content">
+                • <strong>Segurança:</strong> Respeita alergias e intolerâncias<br>
+                • <strong>Personalização:</strong> Inclui alimentos que você gosta<br>
+                • <strong>Flexibilidade:</strong> Evita alimentos indesejados<br>
+                • <strong>Adesão:</strong> Dietas mais fáceis de seguir<br>
+                • <strong>Qualidade:</strong> Planos alimentares mais adequados ao seu estilo de vida
+            </div>
+        </div>
+        
+        <div class="demo-section">
+            <h2>🚀 Próximos Passos</h2>
+            <p>Para testar a funcionalidade:</p>
+            <ol>
+                <li>Acesse a <strong>Calculadora de Macros</strong></li>
+                <li>Preencha o formulário com suas informações</li>
+                <li>Adicione suas restrições e preferências na nova seção</li>
+                <li>Calcule seus macros e gere seu plano alimentar personalizado</li>
+            </ol>
+        </div>
+    </div>
+</body>
+</html>

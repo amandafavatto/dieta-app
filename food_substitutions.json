@@ -1,0 +1,97 @@
+{
+  "frango_grelhado": {
+    "substitutions": [
+      {
+        "food_name": "peito_frango",
+        "ratio": 1.0,
+        "description": "Peito de frango - praticamente idêntico"
+      },
+      {
+        "food_name": "tilapia",
+        "ratio": 1.2,
+        "description": "Tilápia - boa fonte de proteína magra"
+      },
+      {
+        "food_name": "salmão",
+        "ratio": 0.8,
+        "description": "Salmão - maior teor de gordura boa"
+      }
+    ]
+  },
+  "arroz_branco": {
+    "substitutions": [
+      {
+        "food_name": "arroz_integral",
+        "ratio": 1.0,
+        "description": "Arroz integral - mais fibras"
+      },
+      {
+        "food_name": "batata_doce",
+        "ratio": 1.0,
+        "description": "Batata doce - carboidrato complexo"
+      },
+      {
+        "food_name": "batata_inglesa",
+        "ratio": 1.0,
+        "description": "Batata inglesa - carboidrato simples"
+      },
+      {
+        "food_name": "macarrao_integral",
+        "ratio": 1.0,
+        "description": "Macarrão integral - boa fonte de carboidrato"
+      }
+    ]
+  },
+  "ovo_inteiro": {
+    "substitutions": [
+      {
+        "food_name": "ovo_cozido",
+        "ratio": 0.7,
+        "description": "Ovo cozido - mesma proteína, mais gordura"
+      },
+      {
+        "food_name": "queijo_cottage",
+        "ratio": 3.0,
+        "description": "Queijo cottage - proteína láctea"
+      },
+      {
+        "food_name": "iogurte_grego",
+        "ratio": 2.0,
+        "description": "Iogurte grego - proteína láctea"
+      }
+    ]
+  },
+  "banana": {
+    "substitutions": [
+      {
+        "food_name": "maçã",
+        "ratio": 1.7,
+        "description": "Maçã - fruta com menos calorias"
+      },
+      {
+        "food_name": "mamao",
+        "ratio": 2.1,
+        "description": "Mamão - fruta tropical"
+      },
+      {
+        "food_name": "goiabada",
+        "ratio": 0.283,
+        "description": "Goiabada - doce tradicional brasileiro"
+      }
+    ]
+  },
+  "aveia": {
+    "substitutions": [
+      {
+        "food_name": "pao_integral",
+        "ratio": 0.4,
+        "description": "Pão integral - carboidrato complexo"
+      },
+      {
+        "food_name": "arroz_integral",
+        "ratio": 0.3,
+        "description": "Arroz integral - grão integral"
+      }
+    ]
+  }
+}

@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seus Resultados - DietAI</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/user_diet_results.css') }}">
+</head>
+<body>
+    <!-- Botão voltar -->
+    <a href="/calc_macros" class="back-btn">
+        <i class="fas fa-arrow-left me-2"></i>Voltar
+    </a>
+
+    <div class="container-custom">
+        <!-- Header -->
+        <div class="header-section">
+            <h1><i class="fas fa-chart-line me-3"></i>Seus Resultados</h1>
+            <p class="subtitle">Plano nutricional personalizado baseado em seus dados</p>
+        </div>
+
+        <div class="content-wrapper">
+            <div class="content-section">
+                
+                <!-- Status da API -->
+                {% if api_status == 'maintenance' %}
+                <div class="alert alert-warning alert-custom">
+                    <i class="fas fa-exclamation-triangle me-2"></i>
+                    <strong>Sistema em Manutenção:</strong> {{ message }}
+                </div>
+                {% elif api_status == 'no_key' %}
+                <div class="alert alert-info alert-custom">
+                    <i class="fas fa-info-circle me-2"></i>
+                    <strong>Serviço Indisponível:</strong> A geração automática de planos alimentares está temporariamente indisponível.
+                </div>
+                {% endif %}
+
+                <!-- Dados do Usuário -->
+                {% if user_data %}
+                <div class="results-card">
+                    <div class="card-header">
+                        <i class="fas fa-user me-2"></i>Dados Pessoais
+                    </div>
+                    <div class="card-body">
+                        <div class="user-info-grid">
+                            {% if user_data.nome %}
+                            <div class="info-item">
+                                <div class="info-label">Nome</div>
+                                <div class="info-value">{{ user_data.nome }}</div>
+                            </div>
+                            {% endif %}
+                            
+                            {% if user_data.objetivo %}
+                            <div class="info-item">
+                                <div class="info-label">Objetivo</div>
+                                <div class="info-value">{{ user_data.objetivo }}</div>
+                            </div>
+                            {% endif %}
+
+                            {% if user_data.nivel_atividade %}
+                            <div class="info-item">
+                                <div class="info-label">Nível de Atividade</div>
+                                <div class="info-value">{{ user_data.nivel_atividade }}</div>
+                            </div>
+                            {% endif %}
+
+                            {% if user_data.bmi_atual %}
+                            <div class="info-item">
+                                <div class="info-label">IMC Atual</div>
+                                <div class="info-value">{{ user_data.bmi_atual }}</div>
+                            </div>
+                            {% endif %}
+
+                            {% if user_data.tmb %}
+                            <div class="info-item">
+                                <div class="info-label">TMB</div>
+                                <div class="info-value">{{ user_data.tmb }} kcal</div>
+                            </div>
+                            {% endif %}
+
+                            {% if user_data.tdee %}
+                            <div class="info-item">
+                                <div class="info-label">TDEE</div>
+                                <div class="info-value">{{ user_data.tdee }} kcal</div>
+                            </div>
+                            {% endif %}
+                        </div>
+
+                        <!-- Análise do peso -->
+                        {% if user_data.weight_analysis %}
+                        <div class="alert alert-info alert-custom">
+                            <i class="fas fa-weight me-2"></i>
+                            <strong>Análise do Peso:</strong> {{ user_data.weight_analysis }}
+                        </div>
+                        {% endif %}
+
+                        <!-- Validação do sono -->
+                        {% if user_data.sleep_validation %}
+                        <div class="alert alert-warning alert-custom">
+                            <i class="fas fa-bed me-2"></i>
+                            <strong>Atenção:</strong> {{ user_data.sleep_validation }}
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- Macros Diários -->
+                {% if user_data.total_macros %}
+                <div class="results-card">
+                    <div class="card-header">
+                        <i class="fas fa-chart-pie me-2"></i>Macronutrientes Diários
+                    </div>
+                    <div class="card-body">
+                        <div class="macros-summary">
+                            <div class="macro-item macro-calories">
+                                <span class="macro-value">{{ user_data.total_macros.calories }}</span>
+                                <span class="macro-label">Calorias</span>
+                            </div>
+                            <div class="macro-item macro-protein">
+                                <span class="macro-value">{{ user_data.total_macros.protein }}g</span>
+                                <span class="macro-label">Proteínas</span>
+                            </div>
+                            <div class="macro-item macro-carbs">
+                                <span class="macro-value">{{ user_data.total_macros.carbs }}g</span>
+                                <span class="macro-label">Carboidratos</span>
+                            </div>
+                            <div class="macro-item macro-fat">
+                                <span class="macro-value">{{ user_data.total_macros.fat }}g</span>
+                                <span class="macro-label">Gorduras</span>
+                            </div>
+                        </div>
+
+                        <!-- Gráfico de macros -->
+                        <div class="chart-container">
+                            <canvas id="macrosChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+
+                <!-- Distribuição de Refeições -->
+                {% if user_data.meals and user_data.show_meals_distribution %}
+                <div class="results-card">
+                    <div class="card-header">
+                        <i class="fas fa-utensils me-2"></i>Distribuição por Refeições
+                    </div>
+                    <div class="card-body">
+                        <div class="meals-grid">
+                            {% for meal_name, meal_data in user_data.meals.items() %}
+                            <div class="meal-card">
+                                <div class="meal-title">{{ meal_name.title() }}</div>
+                                <div class="meal-macros">
+                                    <div class="meal-macro">
+                                        <div class="meal-macro-value">{{ meal_data.calories }}</div>
+                                        <div class="meal-macro-label">kcal</div>
+                                    </div>
+                                    <div class="meal-macro">
+                                        <div class="meal-macro-value">{{ meal_data.protein }}g</div>
+                                        <div class="meal-macro-label">Prot</div>
+                                    </div>
+                                    <div class="meal-macro">
+                                        <div class="meal-macro-value">{{ meal_data.carbs }}g</div>
+                                        <div class="meal-macro-label">Carb</div>
+                                    </div>
+                                    <div class="meal-macro">
+                                        <div class="meal-macro-value">{{ meal_data.fat }}g</div>
+                                        <div class="meal-macro-label">Gord</div>
+                                    </div>
+                                </div>
+                                {% if meal_data.time %}
+                                <div class="text-center mt-3">
+                                    <small class="text-muted">
+                                        <i class="fas fa-clock me-1"></i>{{ meal_data.time }}
+                                    </small>
+                                </div>
+                                {% endif %}
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+
+                <!-- Plano Alimentar Gerado -->
+                {% if diet_markdown %}
+                <div class="results-card">
+                    <div class="card-header">
+                        <i class="fas fa-robot me-2"></i>Seu Plano Alimentar Personalizado
+                    </div>
+                    <div class="card-body">
+                        <!-- Navegação entre refeições -->
+                        <div class="meal-navigation mb-4" id="mealNavigation">
+                            <div class="d-flex justify-content-center flex-wrap gap-2">
+                                <button class="btn btn-outline-primary meal-nav-btn active" data-meal="all">
+                                    <i class="fas fa-list me-1"></i>Todas as Refeições
+                                </button>
+                                <button class="btn btn-outline-primary meal-nav-btn" data-meal="cafe_da_manha">
+                                    <i class="fas fa-coffee me-1"></i>Café da Manhã
+                                </button>
+                                <button class="btn btn-outline-primary meal-nav-btn" data-meal="lanche_manha">
+                                    <i class="fas fa-apple-alt me-1"></i>Lanche Manhã
+                                </button>
+                                <button class="btn btn-outline-primary meal-nav-btn" data-meal="almoco">
+                                    <i class="fas fa-utensils me-1"></i>Almoço
+                                </button>
+                                <button class="btn btn-outline-primary meal-nav-btn" data-meal="lanche_tarde">
+                                    <i class="fas fa-cookie-bite me-1"></i>Lanche Tarde
+                                </button>
+                                <button class="btn btn-outline-primary meal-nav-btn" data-meal="jantar">
+                                    <i class="fas fa-moon me-1"></i>Jantar
+                                </button>
+                                <button class="btn btn-outline-primary meal-nav-btn" data-meal="ceia">
+                                    <i class="fas fa-bed me-1"></i>Ceia
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Conteúdo da dieta segmentado -->
+                        <div class="diet-plan-content meal-plan-formatted" id="dietPlanContent">
+                            <!-- O conteúdo será formatado pelo JavaScript -->
+                        </div>
+
+                        <!-- Indicador de carregamento para refeições -->
+                        <div class="loading-spinner text-center" id="mealLoading" style="display: none;">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="visually-hidden">Carregando refeição...</span>
+                            </div>
+                            <p class="mt-2">Carregando refeição...</p>
+                        </div>
+                        
+                        <!-- Botão para imprimir/salvar -->
+                        <div class="text-center mt-4">
+                            <button onclick="printDiet()" class="btn-custom">
+                                <i class="fas fa-print me-2"></i>Imprimir Dieta
+                            </button>
+                            <button onclick="copyDiet()" class="btn-custom">
+                                <i class="fas fa-copy me-2"></i>Copiar Texto
+                            </button>
+                            <button onclick="showAllMeals()" class="btn-custom">
+                                <i class="fas fa-list me-2"></i>Ver Todas as Refeições
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+
+                <!-- Sistema de Substituição de Alimentos -->
+                <div class="results-card">
+                    <div class="card-header">
+                        <i class="fas fa-exchange-alt me-2"></i>Calculadora de Substituições
+                    </div>
+                    <div class="card-body">
+                        <div class="substitution-section">
+                            <h5><i class="fas fa-calculator me-2"></i>Calcular Substituição de Alimento</h5>
+                            <p class="text-muted">Descubra a quantidade equivalente de um alimento substituto baseado nos macronutrientes.</p>
+                            
+                            <div class="substitution-form">
+                                <div>
+                                    <label for="originalFood" class="form-label">Alimento Original</label>
+                                    <input type="text" id="originalFood" class="form-control form-control-custom" placeholder="Ex: Peito de frango">
+                                </div>
+                                <div>
+                                    <label for="originalQuantity" class="form-label">Quantidade (g)</label>
+                                    <input type="number" id="originalQuantity" class="form-control form-control-custom" placeholder="100">
+                                </div>
+                                <div>
+                                    <label for="substituteFood" class="form-label">Substituto</label>
+                                    <input type="text" id="substituteFood" class="form-control form-control-custom" placeholder="Ex: Peixe">
+                                </div>
+                                <div>
+                                    <button onclick="calculateSubstitution()" class="btn-custom">
+                                        <i class="fas fa-calculator me-2"></i>Calcular
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="loading-spinner" id="substitutionLoading">
+                                <div class="spinner-border text-primary" role="status">
+                                    <span class="visually-hidden">Calculando...</span>
+                                </div>
+                                <p class="mt-2">Calculando substituição...</p>
+                            </div>
+
+                            <div id="substitutionResult" class="substitution-result hidden">
+                                <!-- Resultado será inserido aqui -->
+                            </div>
+                        </div>
+
+                        <!-- Buscar Alimentos Similares -->
+                        <div class="substitution-section mt-4">
+                            <h5><i class="fas fa-search me-2"></i>Encontrar Alimentos Similares</h5>
+                            <p class="text-muted">Encontre alimentos com perfil nutricional similar.</p>
+                            
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <input type="text" id="similarFoodInput" class="form-control form-control-custom" placeholder="Nome do alimento">
+                                </div>
+                                <div class="col-md-4">
+                                    <input type="number" id="toleranceInput" class="form-control form-control-custom" value="20" min="0" max="100" placeholder="Tolerância %">
+                                </div>
+                                <div class="col-md-2">
+                                    <button onclick="findSimilarFoods()" class="btn-custom w-100">
+                                        <i class="fas fa-search me-2"></i>Buscar
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="loading-spinner" id="similarFoodsLoading">
+                                <div class="spinner-border text-primary" role="status">
+                                    <span class="visually-hidden">Buscando...</span>
+                                </div>
+                                <p class="mt-2">Buscando alimentos similares...</p>
+                            </div>
+
+                            <div id="similarFoodsResult" class="substitution-result hidden">
+                                <!-- Resultado será inserido aqui -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                {% endif %}
+
+                <!-- Ações -->
+                <div class="text-center mt-5">
+                    <a href="/calc_macros" class="btn-custom">
+                        <i class="fas fa-calculator me-2"></i>Nova Calculação
+                    </a>
+                    <a href="/food-library" class="btn-custom">
+                        <i class="fas fa-book me-2"></i>Biblioteca de Alimentos
+                    </a>
+                    <a href="/" class="btn-secondary-custom">
+                        <i class="fas fa-home me-2"></i>Menu Principal
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Estilos customizados para navegação de refeições -->
+    <style>
+        .meal-navigation {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .meal-nav-btn {
+            border-radius: 25px;
+            padding: 8px 16px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: 2px solid #dee2e6;
+            background: white;
+        }
+        
+        .meal-nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            border-color: #4facfe;
+        }
+        
+        .meal-nav-btn.active {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            border-color: #4facfe;
+            color: white;
+            box-shadow: 0 4px 15px rgba(79, 172, 254, 0.4);
+        }
+        
+        .meal-nav-btn i {
+            font-size: 14px;
+        }
+        
+        .diet-plan-content {
+            transition: all 0.3s ease;
+            min-height: 200px;
+        }
+        
+        .meal-all {
+            border-left: 4px solid #6c757d;
+        }
+        
+        .meal-cafe_da_manha {
+            border-left: 4px solid #ffc107;
+        }
+        
+        .meal-lanche_manha {
+            border-left: 4px solid #fd7e14;
+        }
+        
+        .meal-almoco {
+            border-left: 4px solid #dc3545;
+        }
+        
+        .meal-lanche_tarde {
+            border-left: 4px solid #6f42c1;
+        }
+        
+        .meal-jantar {
+            border-left: 4px solid #20c997;
+        }
+        
+        .meal-ceia {
+            border-left: 4px solid #6c757d;
+        }
+        
+        .loading-spinner {
+            padding: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .meal-navigation .d-flex {
+                flex-direction: column;
+                gap: 8px;
+            }
+            
+            .meal-nav-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+
+    <script>
+        // Dados passados do template
+        const dietMarkdown = `{{ diet_markdown|safe }}`;
+        const userData = {{ user_data|tojson if user_data else '{}' }};
+
+        // Variáveis globais para controle da dieta segmentada
+        let dietSegments = {};
+        let currentMeal = 'all';
+
+        // Função para segmentar a dieta por refeição
+        function segmentDietByMeals() {
+            if (!dietMarkdown) return;
+
+            // Mapeamento de refeições em português
+            const mealMapping = {
+                'cafe_da_manha': ['café da manhã', 'cafe da manha', 'desjejum', 'breakfast'],
+                'lanche_manha': ['lanche da manhã', 'lanche manha', 'lanche matinal', 'snack morning'],
+                'almoco': ['almoço', 'almoco', 'lunch'],
+                'lanche_tarde': ['lanche da tarde', 'lanche tarde', 'lanche vespertino', 'snack afternoon'],
+                'jantar': ['jantar', 'dinner'],
+                'ceia': ['ceia', 'supper']
+            };
+
+            // Inicializa os segmentos
+            Object.keys(mealMapping).forEach(meal => {
+                dietSegments[meal] = '';
+            });
+
+            // Divide o texto em linhas
+            const lines = dietMarkdown.split('\n');
+            let currentSegment = 'all';
+            let segmentContent = [];
+
+            for (let i = 0; i < lines.length; i++) {
+                const line = lines[i].toLowerCase().trim();
+                let foundMeal = false;
+
+                // Verifica se a linha contém o nome de uma refeição
+                for (const [mealKey, mealNames] of Object.entries(mealMapping)) {
+                    for (const mealName of mealNames) {
+                        if (line.includes(mealName) && (line.includes('#') || line.includes('**'))) {
+                            // Salva o conteúdo anterior se houver
+                            if (segmentContent.length > 0) {
+                                dietSegments[currentSegment] = segmentContent.join('\n');
+                                segmentContent = [];
+                            }
+                            currentSegment = mealKey;
+                            foundMeal = true;
+                            break;
+                        }
+                    }
+                    if (foundMeal) break;
+                }
+
+                segmentContent.push(lines[i]);
+            }
+
+            // Salva o último segmento
+            if (segmentContent.length > 0) {
+                dietSegments[currentSegment] = segmentContent.join('\n');
+            }
+
+            // Se não encontrou refeições específicas, coloca tudo em 'all'
+            if (Object.values(dietSegments).every(segment => !segment)) {
+                dietSegments.all = dietMarkdown;
+            } else {
+                dietSegments.all = dietMarkdown;
+            }
+        }
+
+        // Função para formatar o plano alimentar em markdown
+        function formatDietPlan(mealType = 'all') {
+            const container = document.getElementById('dietPlanContent');
+            if (!container) return;
+
+            const content = dietSegments[mealType] || dietSegments.all || dietMarkdown;
+            if (!content) return;
+
+            // Converte markdown simples para HTML
+            let formatted = content
+                .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                .replace(/\*(.*?)\*/g, '<em>$1</em>')
+                .replace(/^### (.*$)/gm, '<h3>$1</h3>')
+                .replace(/^## (.*$)/gm, '<h3>$1</h3>')
+                .replace(/^# (.*$)/gm, '<h3>$1</h3>')
+                .replace(/^- (.*$)/gm, '<li>$1</li>')
+                .replace(/(<li>.*<\/li>)/s, '<ul>$1</ul>')
+                .replace(/\n\n/g, '</p><p>')
+                .replace(/^\s*(.+)/gm, '<p>$1</p>')
+                .replace(/<p><h/g, '<h')
+                .replace(/<\/h3><\/p>/g, '</h3>')
+                .replace(/<p><ul>/g, '<ul>')
+                .replace(/<\/ul><\/p>/g, '</ul>')
+                .replace(/<p><\/p>/g, '');
+
+            // Adiciona classe para identificação da refeição
+            container.className = `diet-plan-content meal-plan-formatted meal-${mealType}`;
+            container.innerHTML = formatted;
+
+            // Scroll suave para o topo do conteúdo
+            container.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        // Função para mostrar refeição específica
+        function showMeal(mealType) {
+            const loadingEl = document.getElementById('mealLoading');
+            const container = document.getElementById('dietPlanContent');
+            
+            // Mostra loading
+            loadingEl.style.display = 'block';
+            container.style.opacity = '0.5';
+
+            // Simula carregamento (pode ser removido se não necessário)
+            setTimeout(() => {
+                formatDietPlan(mealType);
+                currentMeal = mealType;
+                
+                // Atualiza botões de navegação
+                document.querySelectorAll('.meal-nav-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                document.querySelector(`[data-meal="${mealType}"]`).classList.add('active');
+                
+                // Esconde loading
+                loadingEl.style.display = 'none';
+                container.style.opacity = '1';
+            }, 300);
+        }
+
+        // Função para mostrar todas as refeições
+        function showAllMeals() {
+            showMeal('all');
+        }
+
+        // Função para criar gráfico de macros
+        function createMacrosChart() {
+            if (!userData.total_macros) return;
+
+            const ctx = document.getElementById('macrosChart');
+            if (!ctx) return;
+
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Proteínas', 'Carboidratos', 'Gorduras'],
+                    datasets: [{
+                        data: [
+                            userData.total_macros.protein * 4,
+                            userData.total_macros.carbs * 4,
+                            userData.total_macros.fat * 9
+                        ],
+                        backgroundColor: [
+                            'rgba(168, 237, 234, 0.8)',
+                            'rgba(255, 236, 210, 0.8)',
+                            'rgba(210, 153, 194, 0.8)'
+                        ],
+                        borderColor: [
+                            'rgba(168, 237, 234, 1)',
+                            'rgba(255, 236, 210, 1)',
+                            'rgba(210, 153, 194, 1)'
+                        ],
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                padding: 20,
+                                font: {
+                                    size: 14,
+                                    weight: 'bold'
+                                }
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    const label = context.label;
+                                    const value = context.parsed;
+                                    const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                                    const percentage = ((value / total) * 100).toFixed(1);
+                                    return `${label}: ${value} kcal (${percentage}%)`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Função para calcular substituição de alimentos
+        async function calculateSubstitution() {
+            const originalFood = document.getElementById('originalFood').value.trim();
+            const originalQuantity = parseFloat(document.getElementById('originalQuantity').value);
+            const substituteFood = document.getElementById('substituteFood').value.trim();
+
+            if (!originalFood || !originalQuantity || !substituteFood) {
+                alert('Por favor, preencha todos os campos.');
+                return;
+            }
+
+            if (originalQuantity <= 0) {
+                alert('A quantidade deve ser um número positivo.');
+                return;
+            }
+
+            const loadingEl = document.getElementById('substitutionLoading');
+            const resultEl = document.getElementById('substitutionResult');
+
+            loadingEl.style.display = 'block';
+            resultEl.classList.add('hidden');
+
+            try {
+                const response = await fetch('/api/food-substitutions/calculate', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        original_food: originalFood,
+                        original_quantity: originalQuantity,
+                        substitute_food: substituteFood
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    const sub = data.substitution;
+                    resultEl.innerHTML = `
+                        <div class="alert alert-success">
+                            <h6><i class="fas fa-check-circle me-2"></i>Substituição Calculada com Sucesso!</h6>
+                            <div class="row mt-3">
+                                <div class="col-md-6">
+                                    <strong>Original:</strong><br>
+                                    ${sub.original_food} - ${sub.original_quantity}g<br>
+                                    <small class="text-muted">
+                                        ${sub.original_macros.kcal} kcal | ${sub.original_macros.prot}g prot | 
+                                        ${sub.original_macros.carb}g carb | ${sub.original_macros.fat}g gord
+                                    </small>
+                                </div>
+                                <div class="col-md-6">
+                                    <strong>Substituto:</strong><br>
+                                    ${sub.substitute_food} - ${sub.substitute_quantity}g<br>
+                                    <small class="text-muted">
+                                        ${sub.substitute_macros.kcal} kcal | ${sub.substitute_macros.prot}g prot | 
+                                        ${sub.substitute_macros.carb}g carb | ${sub.substitute_macros.fat}g gord
+                                    </small>
+                                </div>
+                            </div>
+                            ${sub.notes ? `<div class="mt-2"><strong>Observações:</strong> ${sub.notes}</div>` : ''}
+                        </div>
+                    `;
+                    resultEl.classList.remove('hidden');
+                } else {
+                    resultEl.innerHTML = `
+                        <div class="alert alert-danger">
+                            <h6><i class="fas fa-exclamation-triangle me-2"></i>Erro</h6>
+                            <p>${data.error}</p>
+                        </div>
+                    `;
+                    resultEl.classList.remove('hidden');
+                }
+            } catch (error) {
+                console.error('Erro:', error);
+                resultEl.innerHTML = `
+                    <div class="alert alert-danger">
+                        <h6><i class="fas fa-exclamation-triangle me-2"></i>Erro de Conexão</h6>
+                        <p>Erro ao calcular substituição. Tente novamente.</p>
+                    </div>
+                `;
+                resultEl.classList.remove('hidden');
+            } finally {
+                loadingEl.style.display = 'none';
+            }
+        }
+
+        // Função para encontrar alimentos similares
+        async function findSimilarFoods() {
+            const foodName = document.getElementById('similarFoodInput').value.trim();
+            const tolerance = parseFloat(document.getElementById('toleranceInput').value);
+
+            if (!foodName) {
+                alert('Por favor, digite o nome de um alimento.');
+                return;
+            }
+
+            if (tolerance < 0 || tolerance > 100) {
+                alert('A tolerância deve estar entre 0 e 100.');
+                return;
+            }
+
+            const loadingEl = document.getElementById('similarFoodsLoading');
+            const resultEl = document.getElementById('similarFoodsResult');
+
+            loadingEl.style.display = 'block';
+            resultEl.classList.add('hidden');
+
+            try {
+                const response = await fetch('/api/food-substitutions/similar', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        food_name: foodName,
+                        tolerance_percent: tolerance
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    if (data.similar_foods.length === 0) {
+                        resultEl.innerHTML = `
+                            <div class="alert alert-info">
+                                <h6><i class="fas fa-info-circle me-2"></i>Nenhum Alimento Similar Encontrado</h6>
+                                <p>Não foram encontrados alimentos similares com ${tolerance}% de tolerância.</p>
+                                <p>Tente aumentar a tolerância ou verificar o nome do alimento.</p>
+                            </div>
+                        `;
+                    } else {
+                        let html = `
+                            <div class="alert alert-success">
+                                <h6><i class="fas fa-search me-2"></i>Alimentos Similares Encontrados</h6>
+                                <p><strong>Alimento base:</strong> ${data.food_name} (Tolerância: ${data.tolerance_percent}%)</p>
+                            </div>
+                            <div class="row">
+                        `;
+
+                        data.similar_foods.forEach(food => {
+                            html += `
+                                <div class="col-md-6 mb-3">
+                                    <div class="card h-100">
+                                        <div class="card-body">
+                                            <h6 class="card-title">${food.name}</h6>
+                                            <p class="card-text">
+                                                <small class="text-muted">
+                                                    ${food.kcal} kcal | ${food.prot}g prot | 
+                                                    ${food.carb}g carb | ${food.fat}g gord
+                                                </small><br>
+                                                <strong>Similaridade:</strong> ${food.similarity_score}%
+                                            </p>
+                                            <button onclick="fillSubstitution('${food.name}')" 
+                                                    class="btn btn-sm btn-outline-primary">
+                                                Usar como Substituto
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            `;
+                        });
+
+                        html += '</div>';
+                        resultEl.innerHTML = html;
+                    }
+                    resultEl.classList.remove('hidden');
+                } else {
+                    resultEl.innerHTML = `
+                        <div class="alert alert-danger">
+                            <h6><i class="fas fa-exclamation-triangle me-2"></i>Erro</h6>
+                            <p>${data.error}</p>
+                        </div>
+                    `;
+                    resultEl.classList.remove('hidden');
+                }
+            } catch (error) {
+                console.error('Erro:', error);
+                resultEl.innerHTML = `
+                    <div class="alert alert-danger">
+                        <h6><i class="fas fa-exclamation-triangle me-2"></i>Erro de Conexão</h6>
+                        <p>Erro ao buscar alimentos similares. Tente novamente.</p>
+                    </div>
+                `;
+                resultEl.classList.remove('hidden');
+            } finally {
+                loadingEl.style.display = 'none';
+            }
+        }
+
+        // Função para preencher campo de substituição
+        function fillSubstitution(foodName) {
+            document.getElementById('substituteFood').value = foodName;
+            // Scroll para a seção de substituição
+            document.getElementById('substituteFood').scrollIntoView({
+                behavior: 'smooth',
+                block: 'center'
+            });
+        }
+
+        // Função para imprimir dieta
+        function printDiet() {
+            const dietContent = document.getElementById('dietPlanContent').innerHTML;
+            const mealTitle = currentMeal === 'all' ? 'Todas as Refeições' : 
+                             document.querySelector(`[data-meal="${currentMeal}"]`).textContent.trim();
+            
+            const printWindow = window.open('', '_blank');
+            printWindow.document.write(`
+                <html>
+                <head>
+                    <title>Meu Plano Alimentar - ${mealTitle} - DietAI</title>
+                    <style>
+                        body { font-family: Arial, sans-serif; padding: 20px; }
+                        h1 { color: #4facfe; margin-top: 25px; }
+                        h3 { color: #4facfe; margin-top: 25px; }
+                        h4 { color: #667eea; margin-top: 20px; }
+                        ul { margin-left: 20px; }
+                        li { margin-bottom: 5px; }
+                        .meal-header { background: #f8f9fa; padding: 15px; border-radius: 8px; margin-bottom: 20px; }
+                    </style>
+                </head>
+                <body>
+                    <div class="meal-header">
+                        <h1>Meu Plano Alimentar Personalizado</h1>
+                        <h2>${mealTitle}</h2>
+                        <p><em>Gerado pela DietAI</em></p>
+                    </div>
+                    <hr>
+                    ${dietContent}
+                </body>
+                </html>
+            `);
+            printWindow.document.close();
+            printWindow.print();
+        }
+
+        // Função para copiar dieta
+        function copyDiet() {
+            const dietContent = document.getElementById('dietPlanContent').innerText;
+            const mealTitle = currentMeal === 'all' ? 'Todas as Refeições' : 
+                             document.querySelector(`[data-meal="${currentMeal}"]`).textContent.trim();
+            
+            const fullContent = `Meu Plano Alimentar Personalizado - ${mealTitle}\n\n${dietContent}\n\nGerado pela DietAI`;
+            
+            navigator.clipboard.writeText(fullContent).then(() => {
+                alert(`Plano alimentar (${mealTitle}) copiado para a área de transferência!`);
+            }).catch(err => {
+                console.error('Erro ao copiar:', err);
+                alert('Erro ao copiar o texto.');
+            });
+        }
+
+        // Inicialização quando a página carrega
+        document.addEventListener('DOMContentLoaded', function() {
+            // Segmenta a dieta por refeições
+            segmentDietByMeals();
+            
+            // Formata e exibe o plano alimentar inicial
+            formatDietPlan('all');
+            
+            // Cria o gráfico de macros
+            createMacrosChart();
+            
+            // Adiciona event listeners para navegação entre refeições
+            document.querySelectorAll('.meal-nav-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const mealType = this.getAttribute('data-meal');
+                    showMeal(mealType);
+                });
+            });
+            
+            // Adiciona animação de entrada aos cards
+            const cards = document.querySelectorAll('.results-card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(30px)';
+                
+                setTimeout(() => {
+                    card.style.transition = 'all 0.6s ease';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 150);
+            });
+
+            // Enter key para calcular substituição
+            document.getElementById('substituteFood').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    calculateSubstitution();
+                }
+            });
+
+            // Enter key para buscar alimentos similares
+            document.getElementById('similarFoodInput').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    findSimilarFoods();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

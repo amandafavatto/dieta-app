@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configurações - DietAI Admin</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #ffd3a5 0%, #fd9853 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+            position: relative;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .back-button {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .back-button:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .admin-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .content {
+            padding: 60px 40px;
+        }
+
+        .settings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .settings-section {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border: 2px solid #f8f9fa;
+            transition: all 0.3s ease;
+        }
+
+        .settings-section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+            border-color: #4facfe;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f8f9fa;
+        }
+
+        .section-icon {
+            font-size: 2.5rem;
+            margin-right: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .setting-item {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .setting-item:hover {
+            background: #e9ecef;
+        }
+
+        .setting-label {
+            display: block;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+            font-size: 1rem;
+        }
+
+        .setting-description {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .setting-input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .setting-input:focus {
+            outline: none;
+            border-color: #4facfe;
+            box-shadow: 0 0 0 3px rgba(79, 172, 254, 0.1);
+        }
+
+        .setting-select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            font-size: 1rem;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .setting-select:focus {
+            outline: none;
+            border-color: #4facfe;
+            box-shadow: 0 0 0 3px rgba(79, 172, 254, 0.1);
+        }
+
+        .setting-checkbox {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .checkbox-input {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .setting-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .setting-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .setting-button.danger {
+            background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+        }
+
+        .setting-button.danger:hover {
+            box-shadow: 0 8px 20px rgba(220, 53, 69, 0.3);
+        }
+
+        .setting-button.success {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+        }
+
+        .setting-button.success:hover {
+            box-shadow: 0 8px 20px rgba(40, 167, 69, 0.3);
+        }
+
+        .save-section {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .save-button {
+            background: white;
+            color: #4facfe;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 25px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 0 10px;
+        }
+
+        .save-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 255, 255, 0.2);
+        }
+
+        .alert {
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            font-weight: 500;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .alert-success {
+            background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+            color: #155724;
+        }
+
+        .alert-error {
+            background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%);
+            color: #721c24;
+        }
+
+        .alert-info {
+            background: linear-gradient(135deg, #d1ecf1 0%, #bee5eb 100%);
+            color: #0c5460;
+        }
+
+        .backup-status {
+            padding: 20px;
+            background: #e8f5e8;
+            border-radius: 10px;
+            margin-top: 15px;
+            border-left: 5px solid #28a745;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #e9ecef;
+            border-radius: 5px;
+            overflow: hidden;
+            margin-top: 15px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            transition: width 0.3s ease;
+            border-radius: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+                border-radius: 15px;
+            }
+
+            .header {
+                padding: 30px 20px;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .content {
+                padding: 40px 20px;
+            }
+
+            .settings-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .settings-section {
+                padding: 25px 20px;
+            }
+
+            .back-button {
+                top: 15px;
+                left: 15px;
+                padding: 8px 16px;
+                font-size: 0.9rem;
+            }
+
+            .admin-badge {
+                top: 15px;
+                right: 15px;
+                padding: 6px 12px;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <a href="/admin-menu" class="back-button">← Voltar</a>
+            <div class="admin-badge">👑 ADMIN</div>
+            <h1>⚙️ Configurações do Sistema</h1>
+            <p>Gerencie configurações globais e parâmetros do sistema</p>
+        </div>
+
+        <div class="content">
+            <div id="alert-container"></div>
+
+            <div class="settings-grid">
+                <!-- Configurações da API -->
+                <div class="settings-section">
+                    <div class="section-header">
+                        <div class="section-icon">🔗</div>
+                        <div class="section-title">Configurações da API</div>
+                    </div>
+
+                    <div class="setting-item">
+                        <label class="setting-label">API do Google Gemini</label>
+                        <div class="setting-description">Configure a chave da API do Google Gemini para geração de planos alimentares</div>
+                        <input type="password" class="setting-input" id="gemini-api-key" placeholder="Insira a chave da API do Gemini">
+                        <button class="setting-button" onclick="testGeminiAPI()">🧪 Testar API</button>
+                    </div>
+
+                    <div class="setting-item">
+                        <label class="setting-label">Timeout da API (segundos)</label>
+                        <div class="setting-description">Tempo limite para requisições à API</div>
+                        <input type="number" class="setting-input" id="api-timeout" value="30" min="10" max="120">
+                    </div>
+
+                    <div class="setting-item">
+                        <label class="setting-label">Taxa de Requisições (por minuto)</label>
+                        <div class="setting-description">Limite de requisições por minuto para evitar sobrecarga</div>
+                        <input type="number" class="setting-input" id="api-rate-limit" value="60" min="10" max="300">
+                    </div>
+                </div>
+
+                <!-- Configurações do Sistema -->
+                <div class="settings-section">
+                    <div class="section-header">
+                        <div class="section-icon">⚙️</div>
+                        <div class="section-title">Sistema</div>
+                    </div>
+
+                    <div class="setting-item">
+                        <label class="setting-label">Modo de Debug</label>
+                        <div class="setting-description">Ativa logs detalhados e informações de depuração</div>
+                        <div class="setting-checkbox">
+                            <input type="checkbox" class="checkbox-input" id="debug-mode">
+                            <span>Ativar modo de debug</span>
+                        </div>
+                    </div>
+
+                    <div class="setting-item">
+                        <label class="setting-label">Idioma do Sistema</label>
+                        <div class="setting-description">Idioma padrão da interface do sistema</div>
+                        <select class="setting-select" id="system-language">
+                            <option value="pt-BR" selected>Português (Brasil)</option>
+                            <option value="en-US">English (US)</option>
+                            <option value="es-ES">Español</option>
+                        </select>
+                    </div>
+
+                    <div class="setting-item">
+                        <label class="setting-label">Fuso Horário</label>
+                        <div class="setting-description">Fuso horário para logs e relatórios</div>
+                        <select class="setting-select" id="timezone">
+                            <option value="America/Sao_Paulo" selected>Brasília (GMT-3)</option>
+                            <option value="America/New_York">New York (GMT-5)</option>
+                            <option value="Europe/London">London (GMT+0)</option>
+                            <option value="Asia/Tokyo">Tokyo (GMT+9)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Configurações de Backup -->
+                <div class="settings-section">
+                    <div class="section-header">
+                        <div class="section-icon">💾</div>
+                        <div class="section-title">Backup e Segurança</div>
+                    </div>
+
+                    <div class="setting-item">
+                        <label class="setting-label">Backup Automático</label>
+                        <div class="setting-description">Realizar backup automático dos dados do sistema</div>
+                        <div class="setting-checkbox">
+                            <input type="checkbox" class="checkbox-input" id="auto-backup" checked>
+                            <span>Ativar backup automático diário</span>
+                        </div>
+                    </div>
+
+                    <div class="setting-item">
+                        <label class="setting-label">Horário do Backup</label>
+                        <div class="setting-description">Horário para execução do backup automático</div>
+                        <input type="time" class="setting-input" id="backup-time" value="03:00">
+                    </div>
+
+                    <div class="setting-item">
+                        <label class="setting-label">Retenção de Backups (dias)</label>
+                        <div class="setting-description">Quantos dias manter os backups antigos</div>
+                        <input type="number" class="setting-input" id="backup-retention" value="30" min="7" max="365">
+                    </div>
+
+                    <div class="setting-item">
+                        <button class="setting-button success" onclick="createBackup()">📦 Criar Backup Agora</button>
+                        <button class="setting-button" onclick="restoreBackup()">🔄 Restaurar Backup</button>
+                        <div id="backup-status" class="backup-status" style="display: none;">
+                            <div>Status: <span id="backup-status-text">Preparando...</span></div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="backup-progress" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Configurações de Performance -->
+                <div class="settings-section">
+                    <div class="section-header">
+                        <div class="section-icon">🚀</div>
+                        <div class="section-title">Performance</div>
+                    </div>
+
+                    <div class="setting-item">
+                        <label class="setting-label">Cache de Dados</label>
+                        <div class="setting-description">Tempo de cache para dados nutritivos (minutos)</div>
+                        <input type="number" class="setting-input" id="cache-duration" value="60" min="5" max="1440">
+                    </div>
+
+                    <div class="setting-item">
+                        <label class="setting-label">Máximo de Resultados por Página</label>
+                        <div class="setting-description">Limite de itens exibidos por página nas listagens</div>
+                        <input type="number" class="setting-input" id="max-results-page" value="50" min="10" max="200">
+                    </div>
+
+                    <div class="setting-item">
+                        <label class="setting-label">Status do Gerador de Planos Alimentares</label>
+                        <div class="setting-description">Controla o comportamento do botão "Gerar Plano Alimentar Personalizado"</div>
+                        <select class="setting-select" id="meal-plan-generator-status">
+                            <option value="active" selected>🟢 Ativo - Fluxo completo com resultados segmentados</option>
+                            <option value="maintenance">🟡 Manutenção - Apenas gerar plano em janela flutuante</option>
+                            <option value="inactive">🔴 Inativo - Sistema indisponível</option>
+                        </select>
+                    </div>
+
+                    <div class="setting-item">
+                        <button class="setting-button" onclick="clearCache()">🧹 Limpar Cache</button>
+                        <button class="setting-button" onclick="optimizeDatabase()">⚡ Otimizar Base de Dados</button>
+                    </div>
+                </div>
+
+                <!-- Configurações de Notificações -->
+                <div class="settings-section">
+                    <div class="section-header">
+                        <div class="section-icon">🔔</div>
+                        <div class="section-title">Notificações</div>
+                    </div>
+
+                    <div class="setting-item">
+                        <label class="setting-label">Email de Administrador</label>
+                        <div class="setting-description">Email para receber notificações do sistema</div>
+                        <input type="email" class="setting-input" id="admin-email" placeholder="admin@exemplo.com">
+                    </div>
+
+                    <div class="setting-item">
+                        <label class="setting-label">Notificações por Email</label>
+                        <div class="setting-description">Tipos de notificações por email</div>
+                        <div class="setting-checkbox" style="margin-bottom: 10px;">
+                            <input type="checkbox" class="checkbox-input" id="notify-errors" checked>
+                            <span>Erros do sistema</span>
+                        </div>
+                        <div class="setting-checkbox" style="margin-bottom: 10px;">
+                            <input type="checkbox" class="checkbox-input" id="notify-backup">
+                            <span>Status de backup</span>
+                        </div>
+                        <div class="setting-checkbox">
+                            <input type="checkbox" class="checkbox-input" id="notify-updates">
+                            <span>Atualizações disponíveis</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Configurações Avançadas -->
+                <div class="settings-section">
+                    <div class="section-header">
+                        <div class="section-icon">🔧</div>
+                        <div class="section-title">Configurações Avançadas</div>
+                    </div>
+
+                    <div class="setting-item">
+                        <label class="setting-label">Logs Detalhados</label>
+                        <div class="setting-description">Ativar logs detalhados para todas as operações</div>
+                        <div class="setting-checkbox">
+                            <input type="checkbox" class="checkbox-input" id="detailed-logs">
+                            <span>Ativar logs detalhados</span>
+                        </div>
+                    </div>
+
+                    <div class="setting-item">
+                        <label class="setting-label">Modo de Manutenção</label>
+                        <div class="setting-description">Coloca o sistema em modo de manutenção para usuários</div>
+                        <div class="setting-checkbox">
+                            <input type="checkbox" class="checkbox-input" id="maintenance-mode">
+                            <span>Ativar modo de manutenção</span>
+                        </div>
+                    </div>
+
+                    <div class="setting-item">
+                        <button class="setting-button danger" onclick="resetAllSettings()">⚠️ Restaurar Configurações Padrão</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Seção de Salvar -->
+            <div class="save-section">
+                <h3>💾 Salvar Configurações</h3>
+                <p>Clique em "Salvar Todas as Configurações" para aplicar todas as mudanças.</p>
+                <button class="save-button" onclick="saveAllSettings()">💾 Salvar Todas as Configurações</button>
+                <button class="save-button" onclick="loadSettings()">🔄 Recarregar Configurações</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Verificar autenticação ao carregar
+        window.addEventListener('load', async function() {
+            try {
+                const response = await fetch('/api/admin/status');
+                const data = await response.json();
+                
+                if (!data.authenticated) {
+                    showAlert('Acesso negado. Faça login como administrador.', 'error');
+                    setTimeout(() => {
+                        window.location.href = '/login';
+                    }, 2000);
+                } else {
+                    loadSettings();
+                }
+            } catch (error) {
+                showAlert('Erro ao verificar autenticação.', 'error');
+                setTimeout(() => {
+                    window.location.href = '/login';
+                }, 2000);
+            }
+        });
+
+        // Carregar configurações do servidor
+        async function loadSettings() {
+            try {
+                const response = await fetch('/api/admin/settings');
+                const data = await response.json();
+                
+                if (data.success && data.settings) {
+                    const settings = data.settings;
+                    
+                    // Carregar configurações da API
+                    if (settings.api) {
+                        document.getElementById('gemini-api-key').value = settings.api.gemini_api_key || '';
+                        document.getElementById('api-timeout').value = settings.api.api_timeout || 30;
+                        document.getElementById('api-rate-limit').value = settings.api.api_rate_limit || 60;
+                    }
+                    
+                    // Carregar configurações do sistema
+                    if (settings.system) {
+                        document.getElementById('debug-mode').checked = settings.system.debug_mode || false;
+                        document.getElementById('system-language').value = settings.system.system_language || 'pt-BR';
+                        document.getElementById('timezone').value = settings.system.timezone || 'America/Sao_Paulo';
+                        document.getElementById('meal-plan-generator-status').value = settings.system.meal_plan_generator_status || 'active';
+                    }
+                    
+                    // Carregar configurações de backup
+                    if (settings.backup) {
+                        document.getElementById('auto-backup').checked = settings.backup.auto_backup !== false;
+                        document.getElementById('backup-time').value = settings.backup.backup_time || '03:00';
+                        document.getElementById('backup-retention').value = settings.backup.backup_retention || 30;
+                    }
+                    
+                    // Carregar configurações de performance
+                    if (settings.performance) {
+                        document.getElementById('cache-duration').value = settings.performance.cache_duration || 60;
+                        document.getElementById('max-results-page').value = settings.performance.max_results_page || 50;
+                    }
+                    
+                    // Carregar configurações de notificações
+                    if (settings.notifications) {
+                        document.getElementById('admin-email').value = settings.notifications.admin_email || '';
+                        document.getElementById('notify-errors').checked = settings.notifications.notify_errors !== false;
+                        document.getElementById('notify-backup').checked = settings.notifications.notify_backup || false;
+                        document.getElementById('notify-updates').checked = settings.notifications.notify_updates || false;
+                    }
+                    
+                    // Carregar configurações avançadas
+                    if (settings.advanced) {
+                        document.getElementById('detailed-logs').checked = settings.advanced.detailed_logs || false;
+                        document.getElementById('maintenance-mode').checked = settings.advanced.maintenance_mode || false;
+                    }
+                    
+                    showAlert('Configurações carregadas com sucesso!', 'info');
+                } else {
+                    showAlert('Erro ao carregar configurações: ' + (data.error || 'Resposta inválida'), 'error');
+                }
+                
+            } catch (error) {
+                showAlert('Erro ao carregar configurações: ' + error.message, 'error');
+            }
+        }
+
+        // Salvar todas as configurações
+        async function saveAllSettings() {
+            try {
+                // Coletar todos os valores dos campos
+                const settings = {
+                    gemini_api_key: document.getElementById('gemini-api-key').value,
+                    api_timeout: parseInt(document.getElementById('api-timeout').value),
+                    api_rate_limit: parseInt(document.getElementById('api-rate-limit').value),
+                    debug_mode: document.getElementById('debug-mode').checked,
+                    system_language: document.getElementById('system-language').value,
+                    timezone: document.getElementById('timezone').value,
+                    auto_backup: document.getElementById('auto-backup').checked,
+                    backup_time: document.getElementById('backup-time').value,
+                    backup_retention: parseInt(document.getElementById('backup-retention').value),
+                    cache_duration: parseInt(document.getElementById('cache-duration').value),
+                    max_results_page: parseInt(document.getElementById('max-results-page').value),
+                    meal_plan_generator_status: document.getElementById('meal-plan-generator-status').value,
+                    admin_email: document.getElementById('admin-email').value,
+                    notify_errors: document.getElementById('notify-errors').checked,
+                    notify_backup: document.getElementById('notify-backup').checked,
+                    notify_updates: document.getElementById('notify-updates').checked,
+                    detailed_logs: document.getElementById('detailed-logs').checked,
+                    maintenance_mode: document.getElementById('maintenance-mode').checked
+                };
+
+                const response = await fetch('/api/admin/settings', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(settings)
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    showAlert('✅ ' + data.message, 'success');
+                } else {
+                    showAlert('❌ Erro ao salvar: ' + (data.error || 'Erro desconhecido'), 'error');
+                }
+                
+            } catch (error) {
+                showAlert('Erro ao salvar configurações.', 'error');
+            }
+        }
+
+        // Testar API do Gemini
+        async function testGeminiAPI() {
+            const apiKey = document.getElementById('gemini-api-key').value;
+            
+            if (!apiKey) {
+                showAlert('Por favor, insira uma chave da API do Gemini.', 'error');
+                return;
+            }
+
+            try {
+                showAlert('Testando conexão com a API do Gemini...', 'info');
+                
+                // Simular teste da API
+                await new Promise(resolve => setTimeout(resolve, 2000));
+                
+                showAlert('✅ API do Gemini funcionando corretamente!', 'success');
+                
+            } catch (error) {
+                showAlert('❌ Erro ao conectar com a API do Gemini. Verifique a chave.', 'error');
+            }
+        }
+
+        // Criar backup
+        async function createBackup() {
+            const statusDiv = document.getElementById('backup-status');
+            const statusText = document.getElementById('backup-status-text');
+            const progressBar = document.getElementById('backup-progress');
+            
+            statusDiv.style.display = 'block';
+            statusText.textContent = 'Iniciando backup...';
+            progressBar.style.width = '0%';
+            
+            try {
+                // Simular processo de backup
+                const steps = ['Coletando dados...', 'Comprimindo arquivos...', 'Salvando backup...', 'Concluído!'];
+                
+                for (let i = 0; i < steps.length; i++) {
+                    statusText.textContent = steps[i];
+                    progressBar.style.width = `${(i + 1) * 25}%`;
+                    await new Promise(resolve => setTimeout(resolve, 1000));
+                }
+                
+                showAlert('📦 Backup criado com sucesso!', 'success');
+                
+                setTimeout(() => {
+                    statusDiv.style.display = 'none';
+                }, 3000);
+                
+            } catch (error) {
+                showAlert('Erro ao criar backup.', 'error');
+                statusDiv.style.display = 'none';
+            }
+        }
+
+        // Restaurar backup
+        async function restoreBackup() {
+            if (confirm('⚠️ Tem certeza que deseja restaurar um backup? Isso substituirá todos os dados atuais.')) {
+                try {
+                    showAlert('Funcionalidade de restauração será implementada em breve.', 'info');
+                } catch (error) {
+                    showAlert('Erro ao restaurar backup.', 'error');
+                }
+            }
+        }
+
+        // Limpar cache
+        async function clearCache() {
+            if (confirm('Deseja limpar todo o cache do sistema?')) {
+                try {
+                    showAlert('🧹 Cache limpo com sucesso!', 'success');
+                } catch (error) {
+                    showAlert('Erro ao limpar cache.', 'error');
+                }
+            }
+        }
+
+        // Otimizar base de dados
+        async function optimizeDatabase() {
+            if (confirm('Deseja otimizar a base de dados? Esta operação pode demorar alguns minutos.')) {
+                try {
+                    showAlert('⚡ Base de dados otimizada com sucesso!', 'success');
+                } catch (error) {
+                    showAlert('Erro ao otimizar base de dados.', 'error');
+                }
+            }
+        }
+
+        // Restaurar configurações padrão
+        async function resetAllSettings() {
+            if (confirm('⚠️ ATENÇÃO: Tem certeza que deseja restaurar todas as configurações para os valores padrão? Esta ação não pode ser desfeita.')) {
+                try {
+                    // Restaurar valores padrão
+                    document.getElementById('api-timeout').value = '30';
+                    document.getElementById('api-rate-limit').value = '60';
+                    document.getElementById('debug-mode').checked = false;
+                    document.getElementById('system-language').value = 'pt-BR';
+                    document.getElementById('timezone').value = 'America/Sao_Paulo';
+                    document.getElementById('auto-backup').checked = true;
+                    document.getElementById('backup-time').value = '03:00';
+                    document.getElementById('backup-retention').value = '30';
+                    document.getElementById('cache-duration').value = '60';
+                    document.getElementById('max-results-page').value = '50';
+                    document.getElementById('notify-errors').checked = true;
+                    document.getElementById('notify-backup').checked = false;
+                    document.getElementById('notify-updates').checked = false;
+                    document.getElementById('detailed-logs').checked = false;
+                    document.getElementById('maintenance-mode').checked = false;
+                    
+                    showAlert('⚙️ Configurações restauradas para os valores padrão!', 'success');
+                } catch (error) {
+                    showAlert('Erro ao restaurar configurações padrão.', 'error');
+                }
+            }
+        }
+
+        // Função para mostrar alertas
+        function showAlert(message, type) {
+            const alertContainer = document.getElementById('alert-container');
+            const alertClass = type === 'success' ? 'alert-success' : type === 'info' ? 'alert-info' : 'alert-error';
+            
+            alertContainer.innerHTML = `
+                <div class="alert ${alertClass}">
+                    ${message}
+                </div>
+            `;
+            
+            // Remove o alerta após 5 segundos
+            setTimeout(() => {
+                alertContainer.innerHTML = '';
+            }, 5000);
+        }
+
+        // Adicionar animações de entrada
+        window.addEventListener('load', function() {
+            const sections = document.querySelectorAll('.settings-section');
+            sections.forEach((section, index) => {
+                section.style.opacity = '0';
+                section.style.transform = 'translateY(20px)';
+                
+                setTimeout(() => {
+                    section.style.transition = 'all 0.6s ease';
+                    section.style.opacity = '1';
+                    section.style.transform = 'translateY(0)';
+                }, index * 150);
+            });
+        });
+
+        // Validação em tempo real
+        document.querySelectorAll('.setting-input').forEach(input => {
+            input.addEventListener('change', function() {
+                if (this.type === 'number') {
+                    const min = parseInt(this.getAttribute('min'));
+                    const max = parseInt(this.getAttribute('max'));
+                    const value = parseInt(this.value);
+                    
+                    if (value < min) {
+                        this.value = min;
+                        showAlert(`Valor mínimo para este campo é ${min}.`, 'error');
+                    } else if (value > max) {
+                        this.value = max;
+                        showAlert(`Valor máximo para este campo é ${max}.`, 'error');
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

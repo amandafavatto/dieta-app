@@ -1,0 +1,33 @@
+{
+    "system": {
+        "debug_mode": false,
+        "system_language": "pt-BR",
+        "timezone": "America/Sao_Paulo",
+        "meal_plan_generator_status": "active"
+    },
+    "api": {
+        "gemini_api_key": "CONFIGURED_VIA_ENV_VAR",
+        "api_timeout": 30,
+        "api_rate_limit": 60
+    },
+    "backup": {
+        "auto_backup": true,
+        "backup_time": "03:00",
+        "backup_retention": 30
+    },
+    "performance": {
+        "cache_duration": 60,
+        "max_results_page": 50
+    },
+    "notifications": {
+        "admin_email": "favattomaster",
+        "notify_errors": true,
+        "notify_backup": false,
+        "notify_updates": false
+    },
+    "advanced": {
+        "detailed_logs": false,
+        "maintenance_mode": false
+    },
+    "last_updated": "2025-09-28T00:20:26.190487Z"
+}

@@ -1,0 +1,38 @@
+{
+  "tolerance": {
+    "protein": 0.1,
+    "carbs": 0.15,
+    "fat": 0.2,
+    "calories": 0.1,
+    "fiber": 0.3,
+    "sugar": 0.25
+  },
+  "cache": {
+    "enabled": true,
+    "ttl": 3600,
+    "max_size": 1000,
+    "cleanup_interval": 300
+  },
+  "logging": {
+    "level": "INFO",
+    "file": "logs/substitution.log",
+    "max_size": 10485760,
+    "backup_count": 5,
+    "format": "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  },
+  "search": {
+    "default_limit": 10,
+    "max_limit": 50,
+    "min_similarity_score": 0.7,
+    "enable_fuzzy_search": true,
+    "fuzzy_threshold": 0.8
+  },
+  "calculation": {
+    "precision": 2,
+    "min_ratio": 0.1,
+    "max_ratio": 10.0,
+    "default_ratio": 1.0,
+    "enable_macro_validation": true,
+    "macro_tolerance": 0.15
+  }
+}

@@ -1,0 +1,876 @@
+{
+  "abacate": {
+    "id": "00001",
+    "prot": 2.0,
+    "carb": 8.5,
+    "fat": 14.6,
+    "kcal": 160.0,
+    "Refs": [
+      "Café da manhã",
+      "Lanche da manhã",
+      "Lanche da tarde"
+    ],
+    "porcao": 100.0
+  },
+  "abobrinha": {
+    "prot": 1.2,
+    "carb": 3.1,
+    "fat": 0.2,
+    "kcal": 17.0,
+    "Refs": [
+      "Almoço",
+      "Jantar"
+    ],
+    "porcao": 100.0,
+    "id": "00002",
+    "CONTABILIZA": "N"
+  },
+  "alface": {
+    "prot": 1.4,
+    "carb": 2.9,
+    "fat": 0.2,
+    "kcal": 15.0,
+    "Refs": [
+      "Almoço",
+      "Jantar"
+    ],
+    "porcao": 100.0,
+    "id": "00003",
+    "CONTABILIZA": "N"
+  },
+  "arroz integral": {
+    "prot": 2.6,
+    "carb": 23.0,
+    "fat": 0.9,
+    "kcal": 111.0,
+    "Refs": [
+      "Almoço",
+      "Jantar"
+    ],
+    "porcao": 100.0,
+    "id": "00006",
+    "CONTABILIZA": "S"
+  },
+  "aveia": {
+    "prot": 4.0,
+    "carb": 19.0,
+    "fat": 2.0,
+    "kcal": 100.0,
+    "Refs": [
+      "Café da manhã",
+      "Lanche da manhã",
+      "Lanche da tarde",
+      "Ceia"
+    ],
+    "porcao": 30.0,
+    "id": "00008",
+    "CONTABILIZA": "S"
+  },
+  "banana": {
+    "prot": 1.0,
+    "carb": 23.0,
+    "fat": 0.0,
+    "kcal": 90.0,
+    "Refs": [
+      "Pré treino",
+      "Café da manhã",
+      "Café da tarde"
+    ],
+    "porcao": 100.0,
+    "id": "00010",
+    "CONTABILIZA": "S"
+  },
+  "brocolis": {
+    "prot": 3.0,
+    "carb": 7.0,
+    "fat": 0.0,
+    "kcal": 35.0,
+    "Refs": [
+      "Almoço",
+      "Jantar"
+    ],
+    "porcao": 100.0,
+    "id": "00013",
+    "CONTABILIZA": "N"
+  },
+  "cenoura": {
+    "prot": 0.9,
+    "carb": 9.6,
+    "fat": 0.2,
+    "kcal": 41.0,
+    "Refs": [
+      "Almoço",
+      "Jantar"
+    ],
+    "porcao": 100.0,
+    "id": "00015",
+    "CONTABILIZA": "N"
+  },
+  "iogurte fit zero itambé": {
+    "prot": 12.0,
+    "carb": 3.0,
+    "fat": 0.0,
+    "kcal": 51.0,
+    "Refs": [
+      "Café da manhã",
+      "Lanche da manhã",
+      "Lanche da tarde"
+    ],
+    "porcao": 200.0,
+    "id": "00018",
+    "CONTABILIZA": "S"
+  },
+  "maçã": {
+    "prot": 0.3,
+    "carb": 14.0,
+    "fat": 0.2,
+    "kcal": 52.0,
+    "Refs": [
+      "Café da manhã",
+      "Lanche da manhã",
+      "Lanche da tarde"
+    ],
+    "porcao": 100.0,
+    "id": "00025",
+    "CONTABILIZA": "S"
+  },
+  "ovo": {
+    "id": "00026",
+    "prot": 6.0,
+    "carb": 0.1,
+    "fat": 5.0,
+    "kcal": 70.0,
+    "Refs": [
+      "Café da manhã",
+      "Lanche da manhã",
+      "Lanche da tarde"
+    ],
+    "porcao": 50.0,
+    "CONTABILIZA": "S"
+  },
+  "salmão": {
+    "prot": 25.0,
+    "carb": 0.0,
+    "fat": 12.0,
+    "kcal": 208.0,
+    "Refs": [
+      "Almoço",
+      "Jantar"
+    ],
+    "porcao": 100.0,
+    "id": "00035",
+    "CONTABILIZA": "S"
+  },
+  "tilapia": {
+    "prot": 26.0,
+    "carb": 0.0,
+    "fat": 2.0,
+    "kcal": 128.0,
+    "Refs": [
+      "Almoço",
+      "Jantar"
+    ],
+    "porcao": 100.0,
+    "id": "00036",
+    "CONTABILIZA": "S"
+  },
+  "tomate": {
+    "prot": 1.0,
+    "carb": 3.9,
+    "fat": 0.2,
+    "kcal": 18.0,
+    "Refs": [
+      "Café da manhã",
+      "Lanche da manhã",
+      "Almoço",
+      "Lanche da tarde",
+      "Jantar",
+      "Ceia"
+    ],
+    "porcao": 100.0,
+    "id": "00037",
+    "CONTABILIZA": "N"
+  },
+  "doce de leite": {
+    "id": "00038",
+    "prot": 1.5,
+    "carb": 12.0,
+    "fat": 1.3,
+    "kcal": 66.0,
+    "Refs": [
+      "Pré treino"
+    ],
+    "porcao": 20.0,
+    "CONTABILIZA": "S"
+  },
+  "creme de leite light": {
+    "id": "00039",
+    "prot": 2.0,
+    "carb": 5.0,
+    "fat": 13.0,
+    "kcal": 150.0,
+    "Refs": [
+      "Almoço",
+      "Jantar"
+    ],
+    "porcao": 100.0,
+    "CONTABILIZA": "S"
+  },
+  "café sem açúcar": {
+    "id": "00041",
+    "prot": 0.1,
+    "carb": 0.3,
+    "fat": 0.0,
+    "kcal": 2.0,
+    "Refs": [
+      "Almoço",
+      "Jantar"
+    ],
+    "porcao": 100.0,
+    "CONTABILIZA": "N"
+  },
+  "grelhado": {
+    "id": "00042",
+    "prot": 28.0,
+    "carb": 0.0,
+    "fat": 5.0,
+    "kcal": 160.0,
+    "Refs": [
+      "Almoço",
+      "Jantar"
+    ],
+    "porcao": 100.0,
+    "CONTABILIZA": "S"
+  },
+  "feijão (cozido, sem adição de gordura)": {
+    "id": "00044",
+    "prot": 5.0,
+    "carb": 13.6,
+    "fat": 0.5,
+    "kcal": 76.0,
+    "Refs": [
+      "Almoço",
+      "Jantar"
+    ],
+    "porcao": 100.0,
+    "CONTABILIZA": "S"
+  },
+  "brócolis": {
+    "id": "00046",
+    "prot": 2.8,
+    "carb": 6.6,
+    "fat": 0.4,
+    "kcal": 34.0,
+    "Refs": [
+      "Almoço",
+      "Jantar"
+    ],
+    "porcao": 100.0,
+    "CONTABILIZA": "N"
+  },
+  "cottage": {
+    "id": "00047",
+    "prot": 11.1,
+    "carb": 3.4,
+    "fat": 4.3,
+    "kcal": 98.0,
+    "Refs": [
+      "Café da manhã",
+      "Lanche da manhã",
+      "Lanche da tarde",
+      "Jantar",
+      "Ceia"
+    ],
+    "porcao": 100.0
+  },
+  "arroz branco cozido": {
+    "id": "00050",
+    "prot": 2.7,
+    "carb": 28.2,
+    "fat": 0.3,
+    "kcal": 130.0,
+    "Refs": [
+      "Almoço",
+      "Jantar"
+    ],
+    "porcao": 100.0
+  },
+  "salada à vontade": {
+    "id": "00052",
+    "prot": 1.5,
+    "carb": 5.0,
+    "fat": 0.5,
+    "kcal": 30.0,
+    "Refs": [
+      "Almoço",
+      "Jantar"
+    ],
+    "porcao": 100.0,
+    "CONTABILIZA": "N"
+  },
+  "brócolis cozido": {
+    "id": "00053",
+    "prot": 2.4,
+    "carb": 7.2,
+    "fat": 0.4,
+    "kcal": 35.0,
+    "Refs": [
+      "Almoço",
+      "Jantar"
+    ],
+    "porcao": 100.0,
+    "CONTABILIZA": "N"
+  },
+  "morango": {
+    "id": "00054",
+    "prot": 0.7,
+    "carb": 7.7,
+    "fat": 0.3,
+    "kcal": 32.0,
+    "Refs": [
+      "Café da manhã",
+      "Lanche da manhã",
+      "Lanche da tarde"
+    ],
+    "porcao": 100.0
+  },
+  "salada de alface e tomate à vontade": {
+    "id": "00055",
+    "prot": 1.0,
+    "carb": 3.0,
+    "fat": 0.3,
+    "kcal": 20.0,
+    "Refs": [
+      "Almoço",
+      "Jantar"
+    ],
+    "porcao": 100.0,
+    "CONTABILIZA": "N"
+  },
+  "abobrinha refogada": {
+    "id": "00056",
+    "prot": 1.5,
+    "carb": 4.0,
+    "fat": 1.0,
+    "kcal": 30.0,
+    "Refs": [
+      "Almoço",
+      "Jantar"
+    ],
+    "porcao": 100.0,
+    "CONTABILIZA": "N"
+  },
+  "requeijão light": {
+    "id": "00057",
+    "prot": 10.0,
+    "carb": 6.0,
+    "fat": 7.0,
+    "kcal": 130.0,
+    "Refs": [
+      "Café da manhã",
+      "Lanche da manhã",
+      "Lanche da tarde",
+      "Ceia"
+    ],
+    "porcao": 100.0,
+    "CONTABILIZA": "S"
+  },
+  "purê de batata inglesa": {
+    "id": "00058",
+    "prot": 1.5,
+    "carb": 15.0,
+    "fat": 3.0,
+    "kcal": 90.0,
+    "Refs": [
+      "Almoço",
+      "Jantar"
+    ],
+    "porcao": 100.0
+  },
+  "aveia em flocos finos": {
+    "id": "00059",
+    "prot": 13.5,
+    "carb": 66.0,
+    "fat": 6.9,
+    "kcal": 389.0,
+    "Refs": [
+      "Café da manhã",
+      "Lanche da manhã",
+      "Almoço",
+      "Lanche da tarde",
+      "Jantar",
+      "Ceia"
+    ],
+    "porcao": 100.0,
+    "CONTABILIZA": "S"
+  },
+  "azeite de oliva": {
+    "id": "00009",
+    "prot": 0.0,
+    "carb": 0.0,
+    "fat": 92.3,
+    "kcal": 823.0,
+    "Refs": [
+      "Almoço",
+      "Jantar"
+    ],
+    "porcao": 100.0
+  },
+  "goiabada": {
+    "id": "00060",
+    "prot": 0.0,
+    "carb": 85.0,
+    "fat": 0.0,
+    "kcal": 354.0,
+    "Refs": [
+      "Pré treino"
+    ],
+    "porcao": 40.0
+  },
+  "clara de ovo": {
+    "id": "00061",
+    "prot": 11.0,
+    "carb": 0.7,
+    "fat": 0.2,
+    "kcal": 52.0,
+    "Refs": [
+      "Café da manhã",
+      "Lanche da manhã",
+      "Almoço",
+      "Lanche da tarde",
+      "Jantar",
+      "Ceia"
+    ],
+    "porcao": 100.0
+  },
+  "whey protein": {
+    "id": "00062",
+    "prot": 80.0,
+    "carb": 8.0,
+    "fat": 5.0,
+    "kcal": 380.0,
+    "Refs": [
+      "Café da manhã",
+      "Lanche da manhã",
+      "Lanche da tarde",
+      "Ceia"
+    ],
+    "porcao": 100.0
+  },
+  "whey protein concentrado": {
+    "id": "00063",
+    "prot": 75.0,
+    "carb": 8.0,
+    "fat": 6.0,
+    "kcal": 400.0,
+    "Refs": [
+      "Café da manhã",
+      "Lanche da manhã",
+      "Lanche da tarde",
+      "Ceia"
+    ],
+    "porcao": 100.0
+  },
+  "leite desnatado": {
+    "id": "00064",
+    "prot": 3.4,
+    "carb": 4.8,
+    "fat": 0.1,
+    "kcal": 34.0,
+    "Refs": [
+      "Café da manhã",
+      "Lanche da manhã",
+      "Lanche da tarde",
+      "Ceia"
+    ],
+    "porcao": 100.0
+  },
+  "batata doce": {
+    "id": "00011",
+    "prot": 2.0,
+    "carb": 20.0,
+    "fat": 0.0,
+    "kcal": 86.0,
+    "Refs": [
+      "Almoço",
+      "Jantar"
+    ],
+    "porcao": 100.0
+  },
+  "batata inglesa": {
+    "id": "00012",
+    "prot": 2.0,
+    "carb": 17.0,
+    "fat": 0.1,
+    "kcal": 77.0,
+    "Refs": [
+      "Almoço",
+      "Jantar"
+    ],
+    "porcao": 100.0
+  },
+  "peito de frango (grelhado)": {
+    "id": "00017",
+    "prot": 31.0,
+    "carb": 0.0,
+    "fat": 3.6,
+    "kcal": 165.0,
+    "Refs": [
+      "Almoço",
+      "Jantar"
+    ],
+    "porcao": 100.0
+  },
+  "iogurte grego (zero)": {
+    "id": "00019",
+    "prot": 10.0,
+    "carb": 3.6,
+    "fat": 0.4,
+    "kcal": 59.0,
+    "Refs": [
+      "Café da manhã",
+      "Lanche da manhã",
+      "Lanche da tarde"
+    ],
+    "porcao": 100.0
+  },
+  "leite integral": {
+    "id": "00022",
+    "prot": 3.3,
+    "carb": 4.8,
+    "fat": 3.2,
+    "kcal": 61.0,
+    "Refs": [
+      "Café da manhã",
+      "Lanche da manhã",
+      "Lanche da tarde",
+      "Ceia"
+    ],
+    "porcao": 100.0
+  },
+  "macarrão integral": {
+    "id": "00023",
+    "prot": 5.0,
+    "carb": 25.0,
+    "fat": 1.0,
+    "kcal": 124.0,
+    "Refs": [
+      "Almoço",
+      "Jantar"
+    ],
+    "porcao": 100.0
+  },
+  "mamão": {
+    "id": "00024",
+    "prot": 0.5,
+    "carb": 12.0,
+    "fat": 0.1,
+    "kcal": 43.0,
+    "Refs": [
+      "Café da manhã",
+      "Lanche da manhã",
+      "Lanche da tarde"
+    ],
+    "porcao": 100.0
+  },
+  "ovo cozido": {
+    "id": "00027",
+    "prot": 13.0,
+    "carb": 1.1,
+    "fat": 11.0,
+    "kcal": 155.0,
+    "Refs": [
+      "Café da manhã",
+      "Lanche da tarde"
+    ],
+    "porcao": 100.0
+  },
+  "pão francês": {
+    "id": "00029",
+    "prot": 2.0,
+    "carb": 15.0,
+    "fat": 0.5,
+    "kcal": 70.0,
+    "Refs": [
+      "Café da manhã"
+    ],
+    "porcao": 25.0
+  },
+  "pão integral": {
+    "id": "00030",
+    "prot": 4.0,
+    "carb": 12.0,
+    "fat": 1.0,
+    "kcal": 70.0,
+    "Refs": [
+      "Café da manhã",
+      "Lanche da tarde",
+      "Pré treino"
+    ],
+    "porcao": 25.0
+  },
+  "patinho cozido": {
+    "id": "00031",
+    "prot": 26.0,
+    "carb": 0.0,
+    "fat": 8.0,
+    "kcal": 180.0,
+    "Refs": [
+      "Almoço",
+      "Jantar"
+    ],
+    "porcao": 100.0
+  },
+  "queijo branco ligth": {
+    "id": "00033",
+    "prot": 20.0,
+    "carb": 1.0,
+    "fat": 4.0,
+    "kcal": 100.0,
+    "Refs": [
+      "Café da manhã",
+      "Lanche da manhã",
+      "Lanche da tarde"
+    ],
+    "porcao": 50.0
+  },
+  "queijo cottage light": {
+    "id": "00034",
+    "prot": 7.7,
+    "carb": 0.9,
+    "fat": 0.0,
+    "kcal": 37.0,
+    "Refs": [
+      "Café da manhã",
+      "Lanche da manhã",
+      "Lanche da tarde"
+    ],
+    "porcao": 50.0
+  },
+  "magic toast": {
+    "id": "00065",
+    "prot": 1.6,
+    "carb": 14.0,
+    "fat": 0.0,
+    "kcal": 64.0,
+    "Refs": [
+      "Café da manhã",
+      "Lanche da manhã",
+      "Lanche da tarde",
+      "Ceia"
+    ],
+    "porcao": 18.3
+  },
+  "iogurte natural": {
+    "id": "00020",
+    "prot": 3.5,
+    "carb": 4.7,
+    "fat": 3.2,
+    "kcal": 66.0,
+    "Refs": [
+      "Café da manhã",
+      "Lanche da manhã",
+      "Lanche da tarde"
+    ],
+    "porcao": 100.0
+  },
+  "abóbora cabotiá cozida": {
+    "id": "00066",
+    "prot": 1.0,
+    "carb": 12.0,
+    "fat": 0.0,
+    "kcal": 48.0,
+    "Refs": [
+      "Almoço",
+      "Jantar",
+      "Ceia",
+      "Pré treino"
+    ],
+    "porcao": 100.0,
+    "CONTABILIZA": "S"
+  },
+  "atum sólido em água": {
+    "id": "00067",
+    "prot": 25.0,
+    "carb": 0.0,
+    "fat": 1.0,
+    "kcal": 116.0,
+    "Refs": [
+      "Almoço",
+      "Lanche da tarde",
+      "Jantar",
+      "Ceia"
+    ],
+    "porcao": 100.0,
+    "CONTABILIZA": "S"
+  },
+  "peito de peru defumado light": {
+    "id": "00068",
+    "prot": 18.0,
+    "carb": 2.0,
+    "fat": 2.0,
+    "kcal": 100.0,
+    "Refs": [
+      "Café da manhã",
+      "Lanche da manhã",
+      "Ceia"
+    ],
+    "porcao": 100.0,
+    "CONTABILIZA": "S"
+  },
+  "gelatina zero açúcar": {
+    "id": "00069",
+    "prot": 2.0,
+    "carb": 0.0,
+    "fat": 0.0,
+    "kcal": 10.0,
+    "Refs": [
+      "Ceia",
+      "Lanche da tarde"
+    ],
+    "porcao": 100.0,
+    "CONTABILIZA": "N"
+  },
+  "pão sírio integral": {
+    "id": "00070",
+    "prot": 9.0,
+    "carb": 55.0,
+    "fat": 2.0,
+    "kcal": 260.0,
+    "Refs": [
+      "Café da manhã",
+      "Lanche da manhã",
+      "Pré treino"
+    ],
+    "porcao": 100.0,
+    "CONTABILIZA": "S"
+  },
+  "skyr natural": {
+    "id": "00071",
+    "prot": 11.0,
+    "carb": 4.0,
+    "fat": 0.0,
+    "kcal": 60.0,
+    "Refs": [
+      "Café da manhã",
+      "Lanche da tarde",
+      "Ceia"
+    ],
+    "porcao": 100.0,
+    "CONTABILIZA": "S"
+  },
+  "tapioca hidratada": {
+    "id": "00072",
+    "prot": 1.0,
+    "carb": 36.0,
+    "fat": 0.0,
+    "kcal": 150.0,
+    "Refs": [
+      "Café da manhã",
+      "Pré treino",
+      "Lanche da tarde"
+    ],
+    "porcao": 100.0,
+    "CONTABILIZA": "S"
+  },
+  "biscoito de arroz integral": {
+    "id": "00073",
+    "prot": 8.0,
+    "carb": 81.0,
+    "fat": 2.0,
+    "kcal": 380.0,
+    "Refs": [
+      "Lanche da manhã",
+      "Lanche da tarde",
+      "Ceia"
+    ],
+    "porcao": 100.0,
+    "CONTABILIZA": "S"
+  },
+  "água": {
+    "id": "00074",
+    "prot": 0.0,
+    "carb": 0.0,
+    "fat": 0.0,
+    "kcal": 0.0,
+    "Refs": [
+      "Café da manhã",
+      "Lanche da manhã",
+      "Almoço",
+      "Lanche da tarde",
+      "Jantar",
+      "Ceia",
+      "Pré treino"
+    ],
+    "porcao": 100.0
+  },
+  "castanhas": {
+    "id": "00075",
+    "prot": 14.0,
+    "carb": 14.0,
+    "fat": 60.0,
+    "kcal": 650.0,
+    "Refs": [
+      "Lanche da manhã",
+      "Lanche da tarde",
+      "Ceia",
+      "Pré treino"
+    ],
+    "porcao": 100.0
+  },
+  "mix de folhas verdes": {
+    "id": "00076",
+    "prot": 1.5,
+    "carb": 3.0,
+    "fat": 0.2,
+    "kcal": 15.0,
+    "Refs": [
+      "Almoço",
+      "Jantar"
+    ],
+    "porcao": 100.0
+  },
+  "aveia em flocos": {
+    "id": "00077",
+    "prot": 13.5,
+    "carb": 66.3,
+    "fat": 6.9,
+    "kcal": 389.0,
+    "Refs": [
+      "Café da manhã",
+      "Lanche da manhã",
+      "Lanche da tarde",
+      "Pré treino",
+      "Ceia"
+    ],
+    "porcao": 100.0
+  },
+  "frutas vermelhas": {
+    "id": "00078",
+    "prot": 0.7,
+    "carb": 7.6,
+    "fat": 0.4,
+    "kcal": 32.0,
+    "Refs": [
+      "Café da manhã",
+      "Lanche da manhã",
+      "Lanche da tarde",
+      "Pré treino"
+    ],
+    "porcao": 100.0
+  },
+  "frutas": {
+    "id": "00079",
+    "prot": 0.8,
+    "carb": 15.0,
+    "fat": 0.3,
+    "kcal": 60.0,
+    "Refs": [
+      "Café da manhã",
+      "Lanche da manhã",
+      "Lanche da tarde",
+      "Pré treino"
+    ],
+    "porcao": 100.0
+  }
+}

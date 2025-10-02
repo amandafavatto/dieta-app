@@ -1,0 +1,1404 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblioteca de Alimentos - Calculadora de Macros</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 20px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 200px;
+        }
+
+        .header-nav {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 10;
+            gap: 20px;
+        }
+
+        .header-content {
+            margin-top: 60px;
+            text-align: center;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .admin-controls-header {
+            display: flex;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+
+        .admin-login-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .admin-login-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .admin-login-btn.logged-in {
+            background: rgba(40, 167, 69, 0.8);
+            border-color: rgba(40, 167, 69, 0.5);
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .back-button {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .back-button:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .controls {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e1e8ed;
+            border-radius: 25px;
+            font-size: 1rem;
+            background: #f8f9fa;
+            transition: all 0.3s ease;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: #4facfe;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(79, 172, 254, 0.1);
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 10px 20px;
+            border: 2px solid #e1e8ed;
+            background: white;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn.active {
+            background: #4facfe;
+            color: white;
+            border-color: #4facfe;
+        }
+
+        .filter-btn:hover {
+            border-color: #4facfe;
+            transform: translateY(-2px);
+        }
+
+        .add-food-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .add-food-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .foods-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .food-card {
+            background: white;
+            border: 2px solid #e1e8ed;
+            border-radius: 15px;
+            padding: 20px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .food-card:hover {
+            border-color: #4facfe;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .food-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 15px;
+            text-transform: capitalize;
+        }
+
+        .food-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 12px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            font-size: 0.9rem;
+        }
+
+        .info-label {
+            font-weight: 600;
+            color: #666;
+        }
+
+        .info-value {
+            color: #333;
+            font-weight: 700;
+        }
+
+        .food-meals {
+            margin-top: 15px;
+        }
+
+        .meals-label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #666;
+            margin-bottom: 8px;
+        }
+
+        .meals-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        .meal-tag {
+            background: #4facfe;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .admin-controls {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            display: flex;
+            gap: 5px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .food-card:hover .admin-controls {
+            opacity: 1;
+        }
+
+        .admin-btn {
+            width: 30px;
+            height: 30px;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: all 0.3s ease;
+        }
+
+        .edit-btn {
+            background: #28a745;
+            color: white;
+        }
+
+        .delete-btn {
+            background: #dc3545;
+            color: white;
+        }
+
+        .admin-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            font-size: 1.2rem;
+            color: #666;
+        }
+
+        .no-foods {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+        }
+
+        .no-foods h3 {
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        /* Modal styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 30px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 500px;
+            position: relative;
+        }
+
+        .close {
+            position: absolute;
+            right: 20px;
+            top: 20px;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            color: #aaa;
+        }
+
+        .close:hover {
+            color: #000;
+        }
+
+        .modal h2 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e1e8ed;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #4facfe;
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            width: auto;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            margin-top: 20px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: #4facfe;
+            color: white;
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+        }
+
+        .btn-substitution {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            color: #333;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .alert {
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            font-weight: 500;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .alert-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .substitution-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border-left: 4px solid #fcb69f;
+            transition: all 0.3s ease;
+        }
+
+        .substitution-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .substitution-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .substitution-title {
+            font-weight: 600;
+            color: #333;
+            font-size: 1.1rem;
+        }
+
+        .substitution-ratio {
+            background: #fcb69f;
+            color: #333;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .substitution-description {
+            color: #666;
+            margin-bottom: 10px;
+            font-style: italic;
+        }
+
+        .substitution-macros {
+            background: white;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+        }
+
+        .substitution-macros strong {
+            color: #333;
+        }
+
+        .substitution-quantity {
+            background: #e9ecef;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .substitution-control {
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #666;
+        }
+
+        .empty-state-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+
+        .empty-state h3 {
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .empty-state p {
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            .header-nav {
+                flex-direction: column;
+                gap: 10px;
+                align-items: flex-start;
+            }
+
+            .admin-controls-header {
+                align-self: flex-end;
+            }
+
+            .controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .filter-buttons {
+                justify-content: center;
+            }
+
+            .foods-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .food-info {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="header-nav">
+                <button class="back-button" onclick="window.location.href='/'">← Menu</button>
+                <div class="admin-controls-header">
+                    <button id="login-logout-btn" class="admin-login-btn" onclick="toggleLogin()">
+                        🔐 Login Admin
+                    </button>
+                </div>
+            </div>
+            <div class="header-content">
+                <h1>🍎 Biblioteca de Alimentos</h1>
+                <p>Gerencie sua biblioteca de alimentos e suas informações nutricionais</p>
+            </div>
+        </div>
+
+        <div class="content">
+            <!-- Controles de busca e filtro -->
+            <div class="controls">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="🔍 Buscar alimentos...">
+                </div>
+                
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-meal="all">Todos</button>
+                    <button class="filter-btn" data-meal="Café da manhã">Café da manhã</button>
+                    <button class="filter-btn" data-meal="Lanche da manhã">Lanche da manhã</button>
+                    <button class="filter-btn" data-meal="Almoço">Almoço</button>
+                    <button class="filter-btn" data-meal="Lanche da tarde">Lanche da tarde</button>
+                    <button class="filter-btn" data-meal="Jantar">Jantar</button>
+                    <button class="filter-btn" data-meal="Ceia">Ceia</button>
+                    <button class="filter-btn" data-meal="Pré treino">Pré treino</button>
+                    <button class="filter-btn" data-contabiliza="N">🚫 Não contabiliza calorias</button>
+                </div>
+
+                <button class="add-food-btn" onclick="openAddFoodModal()">+ Adicionar Alimento</button>
+            </div>
+
+            <!-- Área de mensagens -->
+            <div id="messageArea"></div>
+
+            <!-- Grid de alimentos -->
+            <div id="foodsContainer">
+                <div class="loading">Carregando alimentos...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para adicionar/editar alimento -->
+    <div id="foodModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2 id="modalTitle">🔧 Adicionar Novo Alimento (Admin)</h2>
+            
+            <form id="foodForm">
+                <div class="form-group">
+                    <label for="foodName">Nome do Alimento:</label>
+                    <input type="text" id="foodName" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="foodPortion">Porção (g):</label>
+                    <input type="number" id="foodPortion" step="0.1" min="0.1" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="foodCalories">Calorias (kcal):</label>
+                    <input type="number" id="foodCalories" step="0.1" min="0" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="foodProtein">Proteínas (g):</label>
+                    <input type="number" id="foodProtein" step="0.1" min="0" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="foodCarbs">Carboidratos (g):</label>
+                    <input type="number" id="foodCarbs" step="0.1" min="0" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="foodFat">Gorduras (g):</label>
+                    <input type="number" id="foodFat" step="0.1" min="0" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="foodContabiliza">Contabiliza calorias na dieta:</label>
+                    <select id="foodContabiliza" required>
+                        <option value="S">Sim (contabiliza)</option>
+                        <option value="N">Não (não contabiliza)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Refeições recomendadas:</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="meal1" value="Café da manhã">
+                            <label for="meal1">Café da manhã</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="meal2" value="Lanche da manhã">
+                            <label for="meal2">Lanche da manhã</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="meal3" value="Almoço">
+                            <label for="meal3">Almoço</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="meal4" value="Lanche da tarde">
+                            <label for="meal4">Lanche da tarde</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="meal5" value="Jantar">
+                            <label for="meal5">Jantar</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="meal6" value="Ceia">
+                            <label for="meal6">Ceia</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="meal7" value="Pré treino">
+                            <label for="meal7">Pré treino</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-buttons">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancelar</button>
+                    <button type="submit" class="btn btn-primary" id="submitBtn">Adicionar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal de confirmação para deletar -->
+    <div id="deleteModal" class="modal">
+        <div class="modal-content">
+            <h2>⚠️ Confirmar Exclusão (Admin)</h2>
+            <p><strong>Atenção:</strong> Esta ação é irreversível!</p>
+            <p>Tem certeza que deseja excluir o alimento <strong id="foodToDeleteName"></strong>?</p>
+            <div style="background: #fff3cd; border: 1px solid #ffeaa7; border-radius: 8px; padding: 15px; margin: 15px 0;">
+                <p style="margin: 0; color: #856404;"><strong>⚠️ Aviso:</strong> Esta operação removerá permanentemente o alimento da biblioteca.</p>
+            </div>
+            <div class="modal-buttons">
+                <button type="button" class="btn btn-secondary" onclick="closeDeleteModal()">Cancelar</button>
+                <button type="button" class="btn btn-danger" id="confirmDeleteBtn">🗑️ Excluir Definitivamente</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de substituições -->
+    <div id="substitutionModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeSubstitutionModal()">&times;</span>
+            <h2>🔄 Substituições para <span id="substitutionFoodName"></span></h2>
+            
+            <div class="form-group">
+                <label for="substitutionQuantity">Quantidade atual (g):</label>
+                <input type="number" id="substitutionQuantity" step="0.1" min="0.1" value="100" required>
+            </div>
+
+            <div id="substitutionsList">
+                <div class="loading">Carregando substituições...</div>
+            </div>
+
+            <div class="modal-buttons">
+                <button type="button" class="btn btn-secondary" onclick="closeSubstitutionModal()">Fechar</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let allFoods = {};
+        let filteredFoods = {};
+        let currentEditFood = null;
+        let foodToDelete = null;
+        let isAdminAuthenticated = false;
+
+        // Carregar alimentos ao inicializar
+        document.addEventListener('DOMContentLoaded', function() {
+            try {
+                checkAdminStatus();
+                loadFoods();
+                setupEventListeners();
+            } catch (error) {
+                console.error('Erro ao inicializar:', error);
+                showMessage('Erro ao carregar a página. Recarregue a página.', 'error');
+            }
+        });
+
+        async function checkAdminStatus() {
+            try {
+                const response = await fetch('/api/admin/status');
+                const data = await response.json();
+                isAdminAuthenticated = data.success && data.authenticated;
+                
+                // Atualizar interface baseada no status de admin
+                updateAdminInterface();
+            } catch (error) {
+                console.error('Erro ao verificar status de admin:', error);
+                isAdminAuthenticated = false;
+                updateAdminInterface();
+            }
+        }
+
+        function updateAdminInterface() {
+            const addFoodBtn = document.querySelector('.add-food-btn');
+            const adminControls = document.querySelectorAll('.admin-controls');
+            const loginLogoutBtn = document.getElementById('login-logout-btn');
+            
+            if (isAdminAuthenticated) {
+                addFoodBtn.style.display = 'block';
+                addFoodBtn.textContent = '🔧 Adicionar Alimento (Admin)';
+                
+                // Atualizar botão de login/logout
+                loginLogoutBtn.textContent = '🚪 Logout Admin';
+                loginLogoutBtn.classList.add('logged-in');
+                
+                // Mostrar indicador de admin no header
+                const header = document.querySelector('.header-content p');
+                header.innerHTML = 'Gerencie sua biblioteca de alimentos e suas informações nutricionais <span style="background: rgba(255,255,255,0.2); padding: 4px 8px; border-radius: 12px; font-size: 0.8rem;">👑 ADMIN</span>';
+            } else {
+                addFoodBtn.style.display = 'none';
+                
+                // Atualizar botão de login/logout
+                loginLogoutBtn.textContent = '🔐 Login Admin';
+                loginLogoutBtn.classList.remove('logged-in');
+                
+                // Mostrar mensagem para usuários não-admin
+                const header = document.querySelector('.header-content p');
+                header.textContent = 'Visualize a biblioteca de alimentos disponíveis';
+            }
+            
+            // Atualizar controles de admin nos cards
+            adminControls.forEach(control => {
+                control.style.display = isAdminAuthenticated ? 'flex' : 'none';
+            });
+            
+            // Recarregar alimentos para mostrar/ocultar controles
+            renderFoods();
+        }
+
+        async function toggleLogin() {
+            if (isAdminAuthenticated) {
+                // Fazer logout
+                try {
+                    const response = await fetch('/api/admin/logout', {
+                        method: 'POST'
+                    });
+                    const data = await response.json();
+                    
+                    if (data.success) {
+                        isAdminAuthenticated = false;
+                        updateAdminInterface();
+                        showMessage('Logout realizado com sucesso!', 'success');
+                    } else {
+                        showMessage('Erro ao fazer logout: ' + data.error, 'error');
+                    }
+                } catch (error) {
+                    showMessage('Erro de conexão ao fazer logout', 'error');
+                }
+            } else {
+                // Redirecionar para login
+                window.location.href = '/login';
+            }
+        }
+
+        function setupEventListeners() {
+            // Busca
+            document.getElementById('searchInput').addEventListener('input', filterFoods);
+            
+            // Filtros por refeição
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    filterFoods();
+                });
+            });
+
+            // Formulário
+            document.getElementById('foodForm').addEventListener('submit', handleFormSubmit);
+        }
+
+        async function loadFoods() {
+            try {
+                const response = await fetch('/api/foods');
+                const data = await response.json();
+                
+                if (data.success) {
+                    allFoods = data.foods;
+                    filteredFoods = { ...allFoods };
+                    renderFoods();
+                } else {
+                    showMessage('Erro ao carregar alimentos: ' + data.error, 'error');
+                }
+            } catch (error) {
+                showMessage('Erro ao carregar alimentos: ' + error.message, 'error');
+            }
+        }
+
+        function filterFoods() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const activeFilter = document.querySelector('.filter-btn.active');
+            const filterType = activeFilter.dataset.meal || activeFilter.dataset.contabiliza;
+            
+            filteredFoods = {};
+            
+            for (const [name, data] of Object.entries(allFoods)) {
+                // Filtro por nome
+                if (searchTerm && !name.toLowerCase().includes(searchTerm)) {
+                    continue;
+                }
+                
+                // Filtro por refeição ou contabilização
+                if (filterType !== 'all') {
+                    if (activeFilter.dataset.meal) {
+                        // Filtro por refeição
+                        const foodMeals = data.Refs || [];
+                        const foodMealsArray = Array.isArray(foodMeals) ? foodMeals : [];
+                        if (!foodMealsArray.includes(filterType)) {
+                            continue;
+                        }
+                    } else if (activeFilter.dataset.contabiliza) {
+                        // Filtro por contabilização
+                        const contabiliza = data.CONTABILIZA || 'S';
+                        if (contabiliza !== filterType) {
+                            continue;
+                        }
+                    }
+                }
+                
+                filteredFoods[name] = data;
+            }
+            
+            renderFoods();
+        }
+
+        function renderFoods() {
+            const container = document.getElementById('foodsContainer');
+            
+            if (!container) {
+                console.error('Container foodsContainer não encontrado');
+                return;
+            }
+            
+            if (Object.keys(filteredFoods).length === 0) {
+                container.innerHTML = `
+                    <div class="no-foods">
+                        <h3>Nenhum alimento encontrado</h3>
+                        <p>Tente ajustar os filtros${isAdminAuthenticated ? ' ou adicionar novos alimentos' : ''}.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const foodsHtml = Object.entries(filteredFoods).map(([name, data]) => {
+                const meals = data.Refs || [];
+                // Garantir que meals seja sempre um array
+                const mealsArray = Array.isArray(meals) ? meals : [];
+                const mealsHtml = mealsArray.map(meal => `<span class="meal-tag">${meal}</span>`).join('');
+                
+                // Controles de admin apenas se autenticado
+                const adminControlsHtml = isAdminAuthenticated ? `
+                    <div class="admin-controls">
+                        <button class="admin-btn edit-btn" onclick="editFood('${name}')" title="Editar alimento">✏️</button>
+                        <button class="admin-btn delete-btn" onclick="confirmDelete('${name}')" title="Excluir alimento">🗑️</button>
+                    </div>
+                ` : '';
+                
+                // Botão de substituição sempre visível
+                const substitutionButtonHtml = `
+                    <div class="substitution-control">
+                        <button class="btn btn-substitution" onclick="openSubstitutionModal('${name}')" title="Ver substituições">
+                            🔄 Substituições
+                        </button>
+                    </div>
+                `;
+                
+                // Indicador de não contabilização
+                const naoContabilizaHtml = (data.CONTABILIZA === 'N') ? 
+                    '<div style="background: #fff3cd; border: 1px solid #ffeaa7; border-radius: 8px; padding: 8px; margin-bottom: 10px; text-align: center; font-size: 0.9rem; color: #856404;"><strong>🚫 Não contabiliza calorias na dieta</strong></div>' : '';
+                
+                return `
+                    <div class="food-card">
+                        ${adminControlsHtml}
+                        
+                        <div class="food-name">${name}</div>
+                        
+                        ${naoContabilizaHtml}
+                        
+                        <div class="food-info">
+                            <div class="info-item">
+                                <span class="info-label">Porção:</span>
+                                <span class="info-value">${data.porcao || 100}g</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Calorias:</span>
+                                <span class="info-value">${data.kcal}kcal</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Proteínas:</span>
+                                <span class="info-value">${data.prot}g</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Carboidratos:</span>
+                                <span class="info-value">${data.carb}g</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Gorduras:</span>
+                                <span class="info-value">${data.fat}g</span>
+                            </div>
+                        </div>
+                        
+                        <div class="food-meals">
+                            <div class="meals-label">Refeições recomendadas:</div>
+                            <div class="meals-tags">${mealsHtml}</div>
+                        </div>
+                        
+                        ${substitutionButtonHtml}
+                    </div>
+                `;
+            }).join('');
+
+            container.innerHTML = `<div class="foods-grid">${foodsHtml}</div>`;
+        }
+
+        function openAddFoodModal() {
+            if (!isAdminAuthenticated) {
+                showMessage('Você precisa fazer login como admin para adicionar alimentos', 'error');
+                return;
+            }
+            
+            currentEditFood = null;
+            document.getElementById('modalTitle').textContent = '🔧 Adicionar Novo Alimento (Admin)';
+            document.getElementById('submitBtn').textContent = 'Adicionar';
+            document.getElementById('foodForm').reset();
+            document.getElementById('foodModal').style.display = 'block';
+        }
+
+        function editFood(foodName) {
+            if (!isAdminAuthenticated) {
+                showMessage('Você precisa fazer login como admin para editar alimentos', 'error');
+                return;
+            }
+            
+            const food = allFoods[foodName];
+            if (!food) return;
+
+            currentEditFood = foodName;
+            document.getElementById('modalTitle').textContent = '🔧 Editar Alimento (Admin)';
+            document.getElementById('submitBtn').textContent = 'Salvar';
+            
+            // Preencher formulário
+            document.getElementById('foodName').value = foodName;
+            document.getElementById('foodPortion').value = food.porcao || 100;
+            document.getElementById('foodCalories').value = food.kcal;
+            document.getElementById('foodProtein').value = food.prot;
+            document.getElementById('foodCarbs').value = food.carb;
+            document.getElementById('foodFat').value = food.fat;
+            document.getElementById('foodContabiliza').value = food.CONTABILIZA || 'S';
+            
+            // Limpar checkboxes
+            document.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
+            
+            // Marcar refeições
+            const meals = food.Refs || [];
+            // Garantir que meals seja sempre um array
+            const mealsArray = Array.isArray(meals) ? meals : [];
+            mealsArray.forEach(meal => {
+                const checkbox = document.querySelector(`input[value="${meal}"]`);
+                if (checkbox) checkbox.checked = true;
+            });
+            
+            document.getElementById('foodModal').style.display = 'block';
+        }
+
+        function confirmDelete(foodName) {
+            if (!isAdminAuthenticated) {
+                showMessage('Você precisa fazer login como admin para excluir alimentos', 'error');
+                return;
+            }
+            
+            foodToDelete = foodName;
+            document.getElementById('foodToDeleteName').textContent = foodName;
+            document.getElementById('deleteModal').style.display = 'block';
+        }
+
+        function closeModal() {
+            document.getElementById('foodModal').style.display = 'none';
+            currentEditFood = null;
+        }
+
+        function closeDeleteModal() {
+            document.getElementById('deleteModal').style.display = 'none';
+            foodToDelete = null;
+        }
+
+        async function handleFormSubmit(e) {
+            e.preventDefault();
+            
+            if (!isAdminAuthenticated) {
+                showMessage('Você precisa fazer login como admin para realizar esta operação', 'error');
+                return;
+            }
+            
+            const formData = {
+                nome: document.getElementById('foodName').value.trim(),
+                porcao: parseFloat(document.getElementById('foodPortion').value),
+                kcal: parseFloat(document.getElementById('foodCalories').value),
+                prot: parseFloat(document.getElementById('foodProtein').value),
+                carb: parseFloat(document.getElementById('foodCarbs').value),
+                fat: parseFloat(document.getElementById('foodFat').value),
+                contabiliza: document.getElementById('foodContabiliza').value,
+                refs: Array.from(document.querySelectorAll('input[type="checkbox"]:checked')).map(cb => cb.value)
+            };
+
+            // Validações específicas para Admin
+            if (!formData.nome) {
+                showMessage('Nome do alimento é obrigatório', 'error');
+                return;
+            }
+
+            if (formData.porcao <= 0) {
+                showMessage('Porção deve ser maior que zero', 'error');
+                return;
+            }
+
+            if (formData.kcal < 0 || formData.prot < 0 || formData.carb < 0 || formData.fat < 0) {
+                showMessage('Valores nutricionais não podem ser negativos', 'error');
+                return;
+            }
+
+            if (formData.refs.length === 0) {
+                showMessage('Selecione pelo menos uma refeição recomendada', 'error');
+                return;
+            }
+
+            if (!formData.contabiliza || (formData.contabiliza !== 'S' && formData.contabiliza !== 'N')) {
+                showMessage('Selecione se o alimento contabiliza calorias na dieta', 'error');
+                return;
+            }
+
+            // Validação de valores mínimos para Admin
+            if (formData.kcal < 1) {
+                showMessage('Calorias devem ser pelo menos 1 kcal', 'error');
+                return;
+            }
+
+
+            try {
+                let response;
+                if (currentEditFood) {
+                    // Editar alimento existente
+                    response = await fetch(`/api/admin/foods/${encodeURIComponent(currentEditFood)}`, {
+                        method: 'PUT',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify(formData)
+                    });
+                } else {
+                    // Adicionar novo alimento
+                    response = await fetch('/api/foods', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify(formData)
+                    });
+                }
+
+                const data = await response.json();
+                
+                if (data.success) {
+                    showMessage(data.message, 'success');
+                    closeModal();
+                    loadFoods(); // Recarregar lista
+                } else {
+                    showMessage(data.error, 'error');
+                }
+            } catch (error) {
+                showMessage('Erro ao salvar alimento: ' + error.message, 'error');
+            }
+        }
+
+        // Configurar botão de confirmação de exclusão
+        document.getElementById('confirmDeleteBtn').addEventListener('click', async function() {
+            if (!foodToDelete) return;
+
+            if (!isAdminAuthenticated) {
+                showMessage('Você precisa fazer login como admin para excluir alimentos', 'error');
+                closeDeleteModal();
+                return;
+            }
+
+            try {
+                const response = await fetch(`/api/admin/foods/${encodeURIComponent(foodToDelete)}`, {
+                    method: 'DELETE'
+                });
+
+                const data = await response.json();
+                
+                if (data.success) {
+                    showMessage(data.message, 'success');
+                    closeDeleteModal();
+                    loadFoods(); // Recarregar lista
+                } else {
+                    showMessage(data.error, 'error');
+                }
+            } catch (error) {
+                showMessage('Erro ao excluir alimento: ' + error.message, 'error');
+            }
+        });
+
+        function showMessage(message, type) {
+            const messageArea = document.getElementById('messageArea');
+            const alertClass = type === 'success' ? 'alert-success' : 'alert-error';
+            
+            messageArea.innerHTML = `<div class="alert ${alertClass}">${message}</div>`;
+            
+            // Remover mensagem após 5 segundos
+            setTimeout(() => {
+                messageArea.innerHTML = '';
+            }, 5000);
+        }
+
+        // Funções de substituição
+        async function openSubstitutionModal(foodName) {
+            document.getElementById('substitutionFoodName').textContent = foodName.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
+            document.getElementById('substitutionQuantity').value = 100;
+            
+            // Carregar substituições
+            await loadSubstitutions(foodName);
+            
+            // Configurar listener para mudanças na quantidade
+            setupQuantityListener();
+            
+            document.getElementById('substitutionModal').style.display = 'block';
+        }
+
+        function closeSubstitutionModal() {
+            document.getElementById('substitutionModal').style.display = 'none';
+        }
+
+        async function loadSubstitutions(foodName) {
+            const container = document.getElementById('substitutionsList');
+            container.innerHTML = '<div class="loading">Carregando substituições...</div>';
+
+            try {
+                const response = await fetch(`/api/food-substitutions/${foodName}`);
+                const data = await response.json();
+
+                if (data.success) {
+                    displaySubstitutions(data.substitutions, foodName);
+                } else {
+                    container.innerHTML = `
+                        <div class="empty-state">
+                            <div class="empty-state-icon">🔄</div>
+                            <h3>Nenhuma substituição configurada</h3>
+                            <p>Este alimento ainda não possui substituições configuradas.</p>
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                container.innerHTML = `
+                    <div class="alert alert-error">
+                        Erro ao carregar substituições: ${error.message}
+                    </div>
+                `;
+            }
+        }
+
+        function displaySubstitutions(substitutions, originalFood) {
+            const container = document.getElementById('substitutionsList');
+            
+            if (substitutions.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">🔄</div>
+                        <h3>Nenhuma substituição configurada</h3>
+                        <p>Este alimento ainda não possui substituições configuradas.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            let html = '';
+            substitutions.forEach(sub => {
+                html += `
+                    <div class="substitution-card">
+                        <div class="substitution-header">
+                            <div class="substitution-title">
+                                ${sub.food_name.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase())}
+                            </div>
+                            <div class="substitution-ratio">Ratio: ${sub.ratio}</div>
+                        </div>
+                        ${sub.description ? `<div class="substitution-description">${sub.description}</div>` : ''}
+                        <div class="substitution-quantity" id="quantity-${sub.food_name}">
+                            Quantidade equivalente: <span id="equivalent-${sub.food_name}">${(100 * sub.ratio).toFixed(1)}g</span>
+                        </div>
+                        <div class="substitution-macros" id="macros-${sub.food_name}">
+                            <strong>Macros equivalentes:</strong><br>
+                            <span id="macros-text-${sub.food_name}">Calculando...</span>
+                        </div>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = html;
+            
+            // Calcular macros equivalentes para cada substituição
+            substitutions.forEach(sub => {
+                calculateEquivalentMacros(originalFood, sub);
+            });
+        }
+
+        async function calculateEquivalentMacros(originalFood, substitution) {
+            const quantity = parseFloat(document.getElementById('substitutionQuantity').value);
+            
+            try {
+                const response = await fetch('/api/food-substitutions/calculate', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        original_food: originalFood,
+                        original_quantity: quantity,
+                        substitute_food: substitution.food_name
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    const result = data.substitution;
+                    const equivalentElement = document.getElementById(`equivalent-${substitution.food_name}`);
+                    const macrosElement = document.getElementById(`macros-text-${substitution.food_name}`);
+                    
+                    if (equivalentElement) {
+                        equivalentElement.textContent = `${result.substitute_quantity}g`;
+                    }
+                    
+                    if (macrosElement) {
+                        macrosElement.innerHTML = `
+                            Calorias: ${result.equivalent_macros.kcal}kcal | 
+                            Proteínas: ${result.equivalent_macros.prot}g | 
+                            Carboidratos: ${result.equivalent_macros.carb}g | 
+                            Gorduras: ${result.equivalent_macros.fat}g
+                        `;
+                    }
+                }
+            } catch (error) {
+                console.error('Erro ao calcular macros:', error);
+            }
+        }
+
+        // Função para atualizar cálculos quando a quantidade mudar
+        function setupQuantityListener() {
+            const quantityInput = document.getElementById('substitutionQuantity');
+            if (quantityInput) {
+                quantityInput.addEventListener('input', function() {
+                    // Recalcular todas as substituições
+                    const substitutionCards = document.querySelectorAll('.substitution-card');
+                    substitutionCards.forEach(card => {
+                        const ratioElement = card.querySelector('.substitution-ratio');
+                        if (ratioElement) {
+                            const ratio = parseFloat(ratioElement.textContent.split(': ')[1]);
+                            const quantity = parseFloat(this.value);
+                            const equivalent = quantity * ratio;
+                            
+                            const equivalentElement = card.querySelector('.substitution-quantity span');
+                            if (equivalentElement) {
+                                equivalentElement.textContent = `${equivalent.toFixed(1)}g`;
+                            }
+                        }
+                    });
+                });
+            }
+        }
+
+        // Fechar modais ao clicar fora
+        window.addEventListener('click', function(event) {
+            const foodModal = document.getElementById('foodModal');
+            const deleteModal = document.getElementById('deleteModal');
+            const substitutionModal = document.getElementById('substitutionModal');
+            
+            if (event.target === foodModal) {
+                closeModal();
+            }
+            if (event.target === deleteModal) {
+                closeDeleteModal();
+            }
+            if (event.target === substitutionModal) {
+                closeSubstitutionModal();
+            }
+        });
+    </script>
+</body>
+</html>

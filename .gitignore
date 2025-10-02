@@ -1,0 +1,71 @@
+# ===========================================
+# GITIGNORE - DIETA APP
+# ===========================================
+
+# Arquivos de ambiente e configuração sensível
+.env
+config.env
+*.env
+!env.example
+
+# Ambiente virtual Python
+venv/
+env/
+ENV/
+.venv/
+
+# Cache do Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Logs
+logs/
+*.log
+
+# Arquivos de backup
+backup_*/
+*_backup.*
+*.backup
+
+# Arquivos de teste temporários
+test_*
+*_test.*
+
+# Arquivos do sistema
+.DS_Store
+Thumbs.db
+*.tmp
+*.temp
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Arquivos de configuração local
+local_config.json
+dev_config.json
+
+# Arquivos de dados sensíveis (se houver)
+user_data/
+private_data/

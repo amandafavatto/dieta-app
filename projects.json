@@ -1,0 +1,79 @@
+[
+  {
+    "id": 1,
+    "name": "Diário Alimentar",
+    "description": "Sistema para registro diário de refeições e acompanhamento nutricional personalizado",
+    "priority": "high",
+    "phase": "backlog",
+    "documentation": "## Objetivo\nImplementar funcionalidade de diário alimentar onde usuários possam registrar suas refeições diárias.\n\n## Requisitos\n- Interface intuitiva para registro de alimentos\n- Cálculo automático de macros\n- Histórico de refeições\n- Relatórios semanais/mensais\n- Integração com biblioteca de alimentos existente",
+    "notes": "Projeto prioritário para aumentar engajamento dos usuários",
+    "created_at": "2024-01-15T10:30:00",
+    "updated_at": "2024-01-15T10:30:00"
+  },
+  {
+    "id": 2,
+    "name": "Sistema de Notificações",
+    "description": "Implementar sistema de lembretes para refeições e hidratação",
+    "priority": "medium",
+    "phase": "backlog",
+    "documentation": "## Funcionalidades\n- Lembretes de refeições personalizáveis\n- Notificações de hidratação\n- Configuração de horários\n- Integração com calendário do usuário",
+    "notes": "Melhorar aderência ao plano alimentar",
+    "created_at": "2024-01-10T14:20:00",
+    "updated_at": "2025-09-29T19:55:51.109637"
+  },
+  {
+    "id": 3,
+    "name": "Integração com Wearables",
+    "description": "Conectar com dispositivos fitness para sincronização automática de dados",
+    "priority": "low",
+    "phase": "backlog",
+    "documentation": "## Dispositivos Suportados\n- Apple Watch\n- Fitbit\n- Garmin\n- Samsung Galaxy Watch\n\n## Dados Sincronizados\n- Atividade física\n- Batimentos cardíacos\n- Sono\n- Calorias queimadas",
+    "notes": "Funcionalidade avançada para usuários premium",
+    "created_at": "2024-01-05T16:45:00",
+    "updated_at": "2025-09-29T19:56:04.048262"
+  },
+  {
+    "id": 4,
+    "name": "Chatbot Nutricional",
+    "description": "IA para responder dúvidas sobre nutrição e dar sugestões personalizadas",
+    "priority": "medium",
+    "phase": "development",
+    "documentation": "## Tecnologias\n- Integração com API Gemini\n- Base de conhecimento nutricional\n- Machine Learning para personalização\n\n## Funcionalidades\n- Respostas sobre alimentos\n- Sugestões de substituições\n- Dicas de preparo\n- Acompanhamento de objetivos",
+    "notes": "Em desenvolvimento - fase de testes",
+    "created_at": "2023-12-20T08:00:00",
+    "updated_at": "2024-01-14T15:22:00"
+  },
+  {
+    "id": 5,
+    "name": "App Mobile",
+    "description": "Desenvolvimento de aplicativo mobile para iOS e Android",
+    "priority": "high",
+    "phase": "backlog",
+    "documentation": "## Plataformas\n- iOS (Swift)\n- Android (Kotlin)\n- React Native para funcionalidades compartilhadas\n\n## Funcionalidades Principais\n- Todas as funcionalidades web\n- Notificações push\n- Modo offline\n- Sincronização em nuvem",
+    "notes": "Em fase de testes beta com usuários selecionados",
+    "created_at": "2023-11-15T12:00:00",
+    "updated_at": "2025-09-29T19:57:53.314862"
+  },
+  {
+    "id": 7,
+    "name": "Relatórios Avançados",
+    "description": "Sistema de relatórios detalhados e análises nutricionais",
+    "priority": "medium",
+    "phase": "completed",
+    "documentation": "## Tipos de Relatórios\n- Relatório nutricional semanal\n- Análise de tendências\n- Comparação com metas\n- Gráficos interativos\n- Exportação em PDF/Excel",
+    "notes": "Em produção - monitorando performance e feedback dos usuários",
+    "created_at": "2023-09-10T11:15:00",
+    "updated_at": "2025-09-29T19:58:06.233146"
+  },
+  {
+    "id": 8,
+    "name": "Integração com Receitas",
+    "description": "Biblioteca de receitas saudáveis com cálculo automático de macros",
+    "priority": "high",
+    "phase": "completed",
+    "documentation": "## Funcionalidades Implementadas\n- Biblioteca com 500+ receitas\n- Cálculo automático de macros por porção\n- Filtros por tipo de dieta\n- Avaliações e comentários\n- Modo de preparo passo a passo\n- Lista de compras automática",
+    "notes": "Projeto finalizado com sucesso - muito bem recebido pelos usuários",
+    "created_at": "2023-08-01T10:00:00",
+    "updated_at": "2023-10-15T17:45:00"
+  }
+]
